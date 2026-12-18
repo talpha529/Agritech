@@ -1,0 +1,2 @@
+-- Les privilèges par défaut ont été configurés
+-- manuellement par le compte administrateur postgres.
