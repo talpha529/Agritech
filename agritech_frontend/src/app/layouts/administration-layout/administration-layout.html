@@ -1,0 +1,84 @@
+<div class="administration">
+
+     <!-- Barre latérale -->
+     <aside class="barre-laterale">
+   
+       <div class="logo">
+         <div class="logo-icone">A</div>
+         <div class="logo-texte">
+           <h2>AgriDécision</h2>
+           <span>VALLÉE DU FLEUVE SÉNÉGAL</span>
+         </div>
+       </div>
+   
+       <nav class="navigation">
+   
+         <span class="titre-navigation">PRINCIPAL</span>
+   
+         <a routerLink="/tableau-de-bord" routerLinkActive="actif">
+           <span class="icone">▦</span>
+           <span>Tableau de bord</span>
+         </a>
+   
+         <a routerLink="/utilisateurs" routerLinkActive="actif">
+           <span class="icone">♙</span>
+           <span>Utilisateurs</span>
+           <span class="nombre">6</span>
+         </a>
+   
+         <span class="titre-navigation">COMMUNICATION</span>
+   
+         <a routerLink="/profil" routerLinkActive="actif">
+           <span class="icone">◎</span>
+           <span>Mon profil</span>
+         </a>
+   
+         <a routerLink="/securite" routerLinkActive="actif">
+           <span class="icone">♙</span>
+           <span>Sécurité et session</span>
+         </a>
+   
+       </nav>
+   
+       <div class="deconnexion">
+         <a routerLink="/connexion">
+           <span class="icone">⇥</span>
+           <span>Se déconnecter</span>
+         </a>
+       </div>
+   
+     </aside>
+   
+     <!-- Contenu principal -->
+     <main class="contenu-principal">
+   
+       <header class="barre-superieure">
+   
+         <div class="fil-ariane">
+           <span>Administration</span>
+           <span>/</span>
+           <strong>Utilisateurs</strong>
+         </div>
+   
+         <div class="informations-utilisateur">
+           <button class="notification" type="button" aria-label="Notifications">
+             ♧
+           </button>
+   
+           <div class="avatar">AD</div>
+   
+           <div class="identite">
+             <strong>Administrateur</strong>
+             <span>Administrateur</span>
+           </div>
+         </div>
+   
+       </header>
+   
+       <section class="zone-contenu">
+         <router-outlet></router-outlet>
+       </section>
+   
+     </main>
+   
+   </div>

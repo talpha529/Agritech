@@ -1,0 +1,193 @@
+
+<div class="page-fiche">
+
+  <!-- Chargement -->
+  @if (chargement()) {
+    <div class="message-etat">
+      <p>Chargement des informations de l'utilisateur...</p>
+    </div>
+  }
+
+  <!-- Erreur -->
+  @else if (erreur()) {
+    <div class="message-erreur">
+      <p>{{ erreur() }}</p>
+      <button class="bouton-secondaire" (click)="retournerListe()">
+        Retour à la liste
+      </button>
+    </div>
+  }
+
+  <!-- Informations utilisateur -->
+  @else if (utilisateur(); as u) {
+
+    <div class="entete-page">
+      <div>
+        <button class="bouton-retour" (click)="retournerListe()">
+          ← Retour aux utilisateurs
+        </button>
+
+        <h1>Fiche utilisateur</h1>
+        <p>Consultez les informations détaillées de ce compte.</p>
+      </div>
+
+      <div class="actions-entete">
+          <button class="bouton-secondaire" (click)="modifierUtilisateur()">
+               Modifier
+          </button>
+          <button
+          class="bouton-danger"
+          [disabled]="u.statut !== 'ACTIF' || desactivationEnCours()"
+          (click)="desactiverUtilisateur()">
+        
+          @if (desactivationEnCours()) {
+            Désactivation...
+          } @else if (u.statut === 'DESACTIVE') {
+            Compte désactivé
+          } @else {
+            Désactiver
+          }
+        
+        </button>
+      </div>
+    </div>
+
+    <!-- Carte identité -->
+    <section class="carte-identite">
+
+      <div class="avatar">
+        {{ u.prenom.charAt(0) }}{{ u.nom.charAt(0) }}
+      </div>
+
+      <div class="identite-principale">
+        <h2>{{ u.prenom }} {{ u.nom }}</h2>
+        <p>{{ u.email }}</p>
+
+        <div class="badges">
+          <span class="badge-role">{{ u.role }}</span>
+
+          <span class="badge-statut"
+                [class.actif]="u.statut === 'ACTIF'"
+                [class.attente]="u.statut === 'EN_ATTENTE'"
+                [class.desactive]="u.statut === 'DESACTIVE'"
+                [class.bloque]="u.statut === 'BLOQUE'">
+            {{ u.statut }}
+          </span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Informations du compte -->
+    <section class="section-fiche">
+      <div class="titre-section">
+        <h2>Informations du compte</h2>
+        <p>Informations personnelles et administratives.</p>
+      </div>
+
+      <div class="grille-informations">
+
+        <div class="information">
+          <span>Téléphone</span>
+          <strong>{{ u.telephone || 'Non renseigné' }}</strong>
+        </div>
+
+        <div class="information">
+          <span>Adresse e-mail</span>
+          <strong>{{ u.email }}</strong>
+        </div>
+
+        <div class="information">
+          <span>Date de création</span>
+          <strong>{{ u.dateCreation | date:'dd/MM/yyyy' }}</strong>
+        </div>
+
+        <div class="information">
+          <span>Rôle</span>
+          <strong>{{ u.role }}</strong>
+        </div>
+
+        <div class="information">
+          <span>Statut du compte</span>
+          <strong>{{ u.statut }}</strong>
+        </div>
+
+        <div class="information">
+          <span>Identifiant</span>
+          <strong>#{{ u.idUtilisateur }}</strong>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Profil agriculteur -->
+    @if (u.role === 'AGRICULTEUR' && profilAgriculteur(); as profil) {
+      <section class="section-fiche">
+        <div class="titre-section">
+          <h2>Profil agriculteur</h2>
+          <p>Informations relatives à son exploitation agricole.</p>
+        </div>
+
+        <div class="grille-informations">
+
+          <div class="information">
+            <span>Nom de l'exploitation</span>
+            <strong>{{ profil.nomExploitation || 'Non renseigné' }}</strong>
+          </div>
+
+          <div class="information">
+            <span>Adresse</span>
+            <strong>{{ profil.adresse || 'Non renseignée' }}</strong>
+          </div>
+
+          <div class="information">
+            <span>Localisation</span>
+            <strong>{{ profil.localisation || 'Non renseignée' }}</strong>
+          </div>
+
+        </div>
+      </section>
+    }
+
+    <!-- Profil technicien -->
+    @if (u.role === 'TECHNICIEN' && profilTechnicien(); as profil) {
+      <section class="section-fiche">
+        <div class="titre-section">
+          <h2>Profil technicien</h2>
+          <p>Informations professionnelles du technicien.</p>
+        </div>
+
+        <div class="grille-informations">
+
+          <div class="information">
+            <span>Spécialité</span>
+            <strong>{{ profil.specialite || 'Non renseignée' }}</strong>
+          </div>
+
+          <div class="information">
+            <span>Fonction</span>
+            <strong>{{ profil.fonction || 'Non renseignée' }}</strong>
+          </div>
+
+          <div class="information">
+            <span>Organisme</span>
+            <strong>{{ profil.organisme || 'Non renseigné' }}</strong>
+          </div>
+
+        </div>
+      </section>
+    }
+
+    <!-- Administrateur -->
+    @if (u.role === 'ADMINISTRATEUR') {
+      <section class="section-fiche">
+        <div class="titre-section">
+          <h2>Profil administrateur</h2>
+          <p>Aucune information complémentaire n'est actuellement associée à ce compte.</p>
+        </div>
+      </section>
+    }
+
+  }
+
+</div>
