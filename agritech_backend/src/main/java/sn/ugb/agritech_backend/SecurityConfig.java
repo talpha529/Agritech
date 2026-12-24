@@ -91,25 +91,19 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
 
                 // Routes publiques
-                .requestMatchers(
-                    HttpMethod.POST,
-                    "/api/authentification/connexion",
-                    "/api/utilisateurs/inscription",
-                    "/api/invitations/definir-mot-de-passe"
+                    .requestMatchers(
+                        HttpMethod.POST,
+                        "/api/authentification/connexion",
+                        "/api/authentification/renouveler",
+                        "/api/authentification/deconnexion",
+                        "/api/utilisateurs/inscription",
+                        "/api/invitations/definir-mot-de-passe"
+                   
                 ).permitAll()
 
                 .requestMatchers(
                     HttpMethod.GET,
                     "/api/invitations/verifier"
-                ).permitAll()
-
-                .requestMatchers(
-                    HttpMethod.POST,
-                    "/api/authentification/connexion",
-                    "/api/authentification/renouveler",
-                    "/api/authentification/deconnexion",
-                    "/api/utilisateurs/inscription",
-                    "/api/invitations/definir-mot-de-passe"
                 ).permitAll()
 
                 // Création des comptes réservée à l'administrateur
