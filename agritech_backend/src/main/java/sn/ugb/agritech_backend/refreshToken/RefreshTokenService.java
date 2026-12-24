@@ -7,7 +7,8 @@ import java.util.Base64;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
@@ -20,17 +21,18 @@ public class RefreshTokenService {
 
     private final RefreshTokenRepository refreshTokenRepository;
     private final UtilisateurRepository utilisateurRepository;
-
+    
     private final SecureRandom generateur = new SecureRandom();
-    private final BCryptPasswordEncoder encodeur =
-        new BCryptPasswordEncoder();
+    private final PasswordEncoder encodeur;
 
     public RefreshTokenService(
         RefreshTokenRepository refreshTokenRepository,
-        UtilisateurRepository utilisateurRepository
+        UtilisateurRepository utilisateurRepository,
+        PasswordEncoder encodeur
     ) {
         this.refreshTokenRepository = refreshTokenRepository;
         this.utilisateurRepository = utilisateurRepository;
+        this.encodeur = encodeur;
     }
 
     @Transactional

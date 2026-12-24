@@ -37,3 +37,4 @@ public interface OtpRepository extends JpaRepository<Otp, Long> {
         @Param("idUtilisateur") Long idUtilisateur
     );
 }
+
