@@ -1,4 +1,3 @@
-
 package sn.ugb.agritech_backend.utilisateur;
 
 import java.time.OffsetDateTime;

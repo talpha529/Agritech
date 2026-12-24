@@ -25,7 +25,7 @@ public class UtilisateurCreationRequest {
     private String motDePasse;
 
    
-    private String nomRole;
+     private String nomRole;
 
     // Informations du profil agriculteur
     private String nomExploitation;
