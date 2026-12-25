@@ -30,6 +30,9 @@ public class Otp {
     @JoinColumn(name = "utilisateur_id", nullable = false)
     private Utilisateur utilisateur;
 
+    @Column(name = "nombre_tentatives", nullable = false)
+    private Integer nombreTentatives = 0;
+
     public Otp() {
     }
 
@@ -89,5 +92,14 @@ public class Otp {
     public void setUtilisateur(Utilisateur utilisateur) {
         this.utilisateur = utilisateur;
     }
+
+    public Integer getNombreTentatives() {
+        return nombreTentatives;
+    }
+
+    public void setNombreTentatives(Integer nombreTentatives) {
+        this.nombreTentatives = nombreTentatives;
+    }
+    
 }
 

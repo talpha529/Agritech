@@ -24,12 +24,11 @@ public class OtpController {
         @Valid @RequestBody OtpCreationRequest request
     ) {
 
-        String code = otpService.genererOtp(request.getIdUtilisateur());
+        otpService.genererOtp(request.getIdUtilisateur());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(
             Map.of(
-                "message", "Code OTP généré avec succès",
-                "code", code
+                "message", "Un code de vérification a été envoyé par email"
             )
         );
     }
@@ -40,7 +39,7 @@ public class OtpController {
         @RequestBody Map<String, String> request
     ) {
 
-        String code = request.get("code");
+        String code = request != null ? request.get("code") : null;
 
         otpService.verifierOtp(idUtilisateur, code);
 
@@ -49,4 +48,3 @@ public class OtpController {
         );
     }
 }
-

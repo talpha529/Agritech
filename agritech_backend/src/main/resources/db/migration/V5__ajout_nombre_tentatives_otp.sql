@@ -1,0 +1,2 @@
+ALTER TABLE otp
+ADD COLUMN nombre_tentatives INTEGER NOT NULL DEFAULT 0;
