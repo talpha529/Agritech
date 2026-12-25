@@ -126,7 +126,7 @@ public class AuthentificationService {
     ) {
 
         Utilisateur utilisateur = utilisateurRepository
-            .trouverParIdAvecRole(request.getIdUtilisateur())
+            .trouverParIdAvecRoleEtVerrou(request.getIdUtilisateur())
             .orElseThrow(() -> new ResponseStatusException(
                 HttpStatus.NOT_FOUND,
                 "Utilisateur introuvable."
