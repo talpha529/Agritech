@@ -1,14 +1,14 @@
 
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { DatePipe } from '@angular/common';
+
 import { UtilisateurService } from '../../../../core/services/utilisateur.services';
 import { ProfilService } from '../../../../core/services/profil';
 
 import { Utilisateur } from '../../../../shared/modeles/utilisateur.modele';
 import { ProfilAgriculteur } from '../../../../shared/modeles/profil-agriculteur.modele';
 import { ProfilTechnicien } from '../../../../shared/modeles/profil-technicien.modele';
-
+import { DatePipe } from '@angular/common';
 @Component({
   selector: 'app-fiche-utilisateur',
   imports: [DatePipe],
@@ -24,13 +24,13 @@ export class FicheUtilisateur implements OnInit {
   private profilService = inject(ProfilService);
 
   utilisateur = signal<Utilisateur | null>(null);
-  desactivationEnCours = signal<boolean>(false);
+
   profilAgriculteur = signal<ProfilAgriculteur | null>(null);
   profilTechnicien = signal<ProfilTechnicien | null>(null);
-  
+
   chargement = signal<boolean>(true);
   erreur = signal<string | null>(null);
-
+  desactivationEnCours = signal<boolean>(false);
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
 
@@ -147,6 +147,4 @@ modifierUtilisateur(): void {
     this.routeur.navigate(['/utilisateurs', id, 'modifier']);
   }
 }
-
-
 }

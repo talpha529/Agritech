@@ -32,23 +32,23 @@
       </div>
 
       <div class="actions-entete">
-          <button class="bouton-secondaire" (click)="modifierUtilisateur()">
-               Modifier
-          </button>
-          <button
-          class="bouton-danger"
-          [disabled]="u.statut !== 'ACTIF' || desactivationEnCours()"
-          (click)="desactiverUtilisateur()">
-        
-          @if (desactivationEnCours()) {
-            Désactivation...
-          } @else if (u.statut === 'DESACTIVE') {
-            Compte désactivé
-          } @else {
-            Désactiver
-          }
-        
+        <button class="bouton-secondaire" (click)="modifierUtilisateur()">
+          Modifier
         </button>
+
+        <button
+            class="bouton-danger"
+            [disabled]="u.statut !== 'ACTIF' || desactivationEnCours()"
+            (click)="desactiverUtilisateur()">
+
+            @if (desactivationEnCours()) {
+              Désactivation...
+            } @else if (u.statut === 'DESACTIVE') {
+              Compte désactivé
+            } @else {
+              Désactiver
+            }
+</button>
       </div>
     </div>
 

@@ -3,7 +3,6 @@ import { UtilisateurService } from '../../../../core/services/utilisateur.servic
 import { Utilisateur } from '../../../../shared/modeles/utilisateur.modele';
 import { DatePipe } from '@angular/common';
 import { Router } from '@angular/router';
-
 @Component({
   selector: 'app-liste-utilisateurs',
   standalone: true,
@@ -12,10 +11,10 @@ import { Router } from '@angular/router';
   styleUrl: './liste-utilisateurs.css'
 })
 export class ListeUtilisateurs implements OnInit {
-
+  private routeur = inject(Router);
   // Injection du service utilisateur
   private utilisateurService = inject(UtilisateurService);
-  private routeur = inject(Router);
+
   // Liste des utilisateurs récupérés depuis le backend
   listeUtilisateurs = signal<Utilisateur[]>([]);
 
@@ -26,24 +25,11 @@ export class ListeUtilisateurs implements OnInit {
   erreur = signal<string | null>(null);
 
   // Critères de recherche et de filtrage
-recherche = signal<string>('');
-filtreRole = signal<string>('');
-filtreStatut = signal<string>('');
-
-      // Statistiques des utilisateurs
-    nombreTotal = computed(() => this.listeUtilisateurs().length);
-
-    nombreAgriculteurs = computed(() =>
-      this.listeUtilisateurs().filter(
-        utilisateur => utilisateur.role === 'AGRICULTEUR'
-      ).length
-    );
-
-    nombreTechniciens = computed(() =>
-      this.listeUtilisateurs().filter(
-        utilisateur => utilisateur.role === 'TECHNICIEN'
-      ).length
-    );
+  recherche = signal<string>('');
+  filtreRole = signal<string>('');
+  filtreStatut = signal<string>('');
+  // Identifiant de l'utilisateur dont le menu est ouvert
+  menuUtilisateurOuvert = signal<number | null>(null);
 
   ngOnInit(): void {
     this.chargerUtilisateurs();
@@ -70,52 +56,66 @@ filtreStatut = signal<string>('');
 
         this.chargement.set(false);
       }
-      
 
     });
   }
-  utilisateursFiltres = computed(() => {
+  // Statistiques des utilisateurs
+nombreTotal = computed(() => this.listeUtilisateurs().length);
 
-    const texteRecherche = this.recherche()
-      .trim()
-      .toLocaleLowerCase('fr');
-  
-    const roleSelectionne = this.filtreRole();
-    const statutSelectionne = this.filtreStatut();
-  
-    return this.listeUtilisateurs().filter(utilisateur => {
-  
-      // Regrouper le nom et le prénom
-      const nomComplet =
-        `${utilisateur.prenom} ${utilisateur.nom}`.toLocaleLowerCase('fr');
-  
-      const nomInverse =
-        `${utilisateur.nom} ${utilisateur.prenom}`.toLocaleLowerCase('fr');
-  
-      const email = utilisateur.email.toLocaleLowerCase('fr');
-      const telephone = utilisateur.telephone.toLowerCase();
-  
-      // Vérifier la recherche
-      const correspondRecherche =
-        nomComplet.includes(texteRecherche) ||
-        nomInverse.includes(texteRecherche) ||
-        email.includes(texteRecherche) ||
-        telephone.includes(texteRecherche);
-  
-      // Vérifier le rôle
-      const correspondRole =
-        !roleSelectionne || utilisateur.role === roleSelectionne;
-  
-      // Vérifier le statut
-      const correspondStatut =
-        !statutSelectionne || utilisateur.statut === statutSelectionne;
-  
-      return correspondRecherche && correspondRole && correspondStatut;
-  
-    });
-  
+nombreAgriculteurs = computed(() =>
+  this.listeUtilisateurs().filter(
+    utilisateur => utilisateur.role === 'AGRICULTEUR'
+  ).length
+);
+
+nombreTechniciens = computed(() =>
+  this.listeUtilisateurs().filter(
+    utilisateur => utilisateur.role === 'TECHNICIEN'
+  ).length
+);
+// Liste filtrée des utilisateurs
+utilisateursFiltres = computed(() => {
+
+  const texteRecherche = this.recherche()
+    .trim()
+    .toLocaleLowerCase('fr');
+
+  const roleSelectionne = this.filtreRole();
+  const statutSelectionne = this.filtreStatut();
+
+  return this.listeUtilisateurs().filter(utilisateur => {
+
+    // Regrouper le nom et le prénom
+    const nomComplet =
+      `${utilisateur.prenom} ${utilisateur.nom}`.toLocaleLowerCase('fr');
+
+    const nomInverse =
+      `${utilisateur.nom} ${utilisateur.prenom}`.toLocaleLowerCase('fr');
+
+    const email = utilisateur.email.toLocaleLowerCase('fr');
+    const telephone = utilisateur.telephone.toLowerCase();
+
+    // Vérifier la recherche
+    const correspondRecherche =
+      nomComplet.includes(texteRecherche) ||
+      nomInverse.includes(texteRecherche) ||
+      email.includes(texteRecherche) ||
+      telephone.includes(texteRecherche);
+
+    // Vérifier le rôle
+    const correspondRole =
+      !roleSelectionne || utilisateur.role === roleSelectionne;
+
+    // Vérifier le statut
+    const correspondStatut =
+      !statutSelectionne || utilisateur.statut === statutSelectionne;
+
+    return correspondRecherche && correspondRole && correspondStatut;
+
   });
-  // Configuration de la pagination
+
+});
+// Configuration de la pagination
 taillePage = 5;
 
 // Numéro de la page actuelle
@@ -155,8 +155,6 @@ pageSuivante(): void {
     this.pageActuelle.update(page => page + 1);
   }
 }
-// Identifiant de l'utilisateur dont le menu est ouvert
-menuUtilisateurOuvert = signal<number | null>(null);
 // Ouvrir ou fermer le menu d'un utilisateur
 basculerMenuUtilisateur(idUtilisateur: number): void {
 
@@ -166,6 +164,11 @@ basculerMenuUtilisateur(idUtilisateur: number): void {
     this.menuUtilisateurOuvert.set(idUtilisateur);
   }
 
+}
+
+// Fermer le menu
+fermerMenuUtilisateur(): void {
+  this.menuUtilisateurOuvert.set(null);
 }
 consulterUtilisateur(idUtilisateur: number): void {
   this.fermerMenuUtilisateur();
@@ -180,10 +183,5 @@ modifierUtilisateur(idUtilisateur: number): void {
 desactiverUtilisateur(idUtilisateur: number): void {
   this.fermerMenuUtilisateur();
   console.log('Désactiver utilisateur :', idUtilisateur);
-}
-
-// Fermer le menu
-fermerMenuUtilisateur(): void {
-  this.menuUtilisateurOuvert.set(null);
 }
 }

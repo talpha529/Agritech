@@ -1,6 +1,5 @@
 
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -11,7 +10,7 @@ import { UtilisateurModification } from '../../../../shared/modeles/utilisateur-
 
 @Component({
   selector: 'app-modification-utilisateur',
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [ReactiveFormsModule],
   templateUrl: './modification-utilisateur.html',
   styleUrl: './modification-utilisateur.css',
 })
@@ -95,10 +94,21 @@ export class ModificationUtilisateur implements OnInit {
     ).subscribe({
       next: (utilisateurModifie) => {
         this.utilisateur.set(utilisateurModifie);
-        this.succes.set('Les informations ont été modifiées avec succès.');
+      
+        this.succes.set(
+          'Les informations ont été modifiées avec succès.'
+        );
+      
         this.enregistrement.set(false);
+      
+        this.routeur.navigate([
+          '/utilisateurs',
+          utilisateurModifie.idUtilisateur
+        ]);
       },
       error: (erreur: HttpErrorResponse) => {
+        console.error('Erreur lors de la modification :', erreur);
+      
         this.erreur.set(this.extraireErreur(erreur));
         this.enregistrement.set(false);
       }
