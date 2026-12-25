@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { AdministrationLayout } from './administration-layout';
 
@@ -9,6 +10,7 @@ describe('AdministrationLayout', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AdministrationLayout],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(AdministrationLayout);
