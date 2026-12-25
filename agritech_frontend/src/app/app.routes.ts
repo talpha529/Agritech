@@ -21,12 +21,12 @@ export const routes: Routes = [
         component: ListeUtilisateurs
       },
 
-      { path: 'utilisateurs/:id', 
-        component: FicheUtilisateur 
+      { 
+        path: 'utilisateurs/:id',
+         component: FicheUtilisateur 
       },
-      { path: 'utilisateurs/:id/modifier', 
-        component: ModificationUtilisateur 
-      }
+
+      { path: 'utilisateurs/:id/modifier', component: ModificationUtilisateur }
 
     ]
   },
@@ -35,5 +35,6 @@ export const routes: Routes = [
     path: '**',
     redirectTo: 'utilisateurs'
   }
+  
 
 ];
