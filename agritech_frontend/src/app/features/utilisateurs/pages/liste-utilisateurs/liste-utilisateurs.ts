@@ -165,6 +165,9 @@ basculerMenuUtilisateur(idUtilisateur: number): void {
   }
 
 }
+ajouterUtilisateur(): void {
+  this.routeur.navigate(['/utilisateurs/ajouter']);
+}
 
 // Fermer le menu
 fermerMenuUtilisateur(): void {

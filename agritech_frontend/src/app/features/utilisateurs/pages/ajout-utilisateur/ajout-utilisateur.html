@@ -1,1 +1,249 @@
-<p>ajout-utilisateur works!</p>
+<div class="page-ajout">
+
+     <div class="entete-page">
+       <div>
+         <h1>Ajouter un utilisateur</h1>
+         <p>Créer un nouveau compte sur la plateforme AgriDécision.</p>
+       </div>
+   
+       <button class="bouton-retour" type="button" (click)="retourListe()">
+         ← Retour à la liste
+       </button>
+     </div>
+   
+     <div class="carte-formulaire">
+   
+       <div class="entete-formulaire">
+         <h2>Informations du compte</h2>
+         <p>Renseignez les informations du nouvel utilisateur.</p>
+       </div>
+   
+       @if (messageSucces) {
+         <div class="message-succes">
+           {{ messageSucces }}
+         </div>
+       }
+   
+       @if (messageErreur) {
+         <div class="message-erreur">
+           {{ messageErreur }}
+         </div>
+       }
+   
+       <form [formGroup]="formulaire" (ngSubmit)="creerUtilisateur()">
+   
+         <div class="groupe-champs">
+   
+           <div class="champ">
+             <label for="nom">Nom *</label>
+             <input
+               id="nom"
+               type="text"
+               formControlName="nom"
+               placeholder="Nom de famille"
+             >
+   
+             @if (formulaire.controls.nom.touched && formulaire.controls.nom.invalid) {
+               <small>Le nom est obligatoire.</small>
+             }
+           </div>
+   
+           <div class="champ">
+             <label for="prenom">Prénom *</label>
+             <input
+               id="prenom"
+               type="text"
+               formControlName="prenom"
+               placeholder="Prénom"
+             >
+   
+             @if (formulaire.controls.prenom.touched && formulaire.controls.prenom.invalid) {
+               <small>Le prénom est obligatoire.</small>
+             }
+           </div>
+   
+           <div class="champ">
+             <label for="email">Adresse e-mail *</label>
+             <input
+               id="email"
+               type="email"
+               formControlName="email"
+               placeholder="exemple@email.com"
+             >
+   
+             @if (formulaire.controls.email.touched && formulaire.controls.email.hasError('required')) {
+               <small>L'adresse e-mail est obligatoire.</small>
+             }
+   
+             @if (formulaire.controls.email.touched && formulaire.controls.email.hasError('email')) {
+               <small>Veuillez saisir une adresse e-mail valide.</small>
+             }
+           </div>
+   
+           <div class="champ">
+             <label for="telephone">Téléphone *</label>
+             <input
+               id="telephone"
+               type="tel"
+               formControlName="telephone"
+               placeholder="Ex : 77 000 00 00"
+             >
+   
+             @if (formulaire.controls.telephone.touched && formulaire.controls.telephone.invalid) {
+               <small>Le téléphone est obligatoire.</small>
+             }
+           </div>
+   
+           <div class="champ champ-complet">
+             <label for="nomRole">Rôle de l'utilisateur *</label>
+   
+             <select
+               id="nomRole"
+               formControlName="nomRole"
+               (change)="changerRole()"
+             >
+               <option value="TECHNICIEN">Technicien</option>
+               <option value="AGRICULTEUR">Agriculteur</option>
+             </select>
+           </div>
+   
+         </div>
+   
+         @if (formulaire.controls.nomRole.value === 'TECHNICIEN') {
+   
+           <div class="section-profil">
+             <h3>Informations professionnelles du technicien</h3>
+   
+             <div class="groupe-champs">
+   
+               <div class="champ">
+                 <label for="specialite">Spécialité *</label>
+                 <input
+                   id="specialite"
+                   type="text"
+                   formControlName="specialite"
+                   placeholder="Ex : Agroclimatologie"
+                 >
+   
+                 @if (formulaire.controls.specialite.touched && formulaire.controls.specialite.invalid) {
+                   <small>La spécialité est obligatoire.</small>
+                 }
+               </div>
+   
+               <div class="champ">
+                 <label for="fonction">Fonction *</label>
+                 <input
+                   id="fonction"
+                   type="text"
+                   formControlName="fonction"
+                   placeholder="Fonction occupée"
+                 >
+   
+                 @if (formulaire.controls.fonction.touched && formulaire.controls.fonction.invalid) {
+                   <small>La fonction est obligatoire.</small>
+                 }
+               </div>
+   
+               <div class="champ champ-complet">
+                 <label for="organisme">Organisme *</label>
+                 <input
+                   id="organisme"
+                   type="text"
+                   formControlName="organisme"
+                   placeholder="Ex : ISRA"
+                 >
+   
+                 @if (formulaire.controls.organisme.touched && formulaire.controls.organisme.invalid) {
+                   <small>L'organisme est obligatoire.</small>
+                 }
+               </div>
+   
+             </div>
+           </div>
+         }
+   
+         @if (formulaire.controls.nomRole.value === 'AGRICULTEUR') {
+   
+           <div class="section-profil">
+             <h3>Informations de l'exploitation agricole</h3>
+   
+             <div class="groupe-champs">
+   
+               <div class="champ champ-complet">
+                 <label for="nomExploitation">Nom de l'exploitation *</label>
+                 <input
+                   id="nomExploitation"
+                   type="text"
+                   formControlName="nomExploitation"
+                   placeholder="Nom de l'exploitation"
+                 >
+   
+                 @if (formulaire.controls.nomExploitation.touched && formulaire.controls.nomExploitation.invalid) {
+                   <small>Le nom de l'exploitation est obligatoire.</small>
+                 }
+               </div>
+   
+               <div class="champ">
+                 <label for="adresse">Adresse *</label>
+                 <input
+                   id="adresse"
+                   type="text"
+                   formControlName="adresse"
+                   placeholder="Adresse de l'exploitation"
+                 >
+   
+                 @if (formulaire.controls.adresse.touched && formulaire.controls.adresse.invalid) {
+                   <small>L'adresse est obligatoire.</small>
+                 }
+               </div>
+   
+               <div class="champ">
+                 <label for="localisation">Localisation *</label>
+                 <input
+                   id="localisation"
+                   type="text"
+                   formControlName="localisation"
+                   placeholder="Ex : Fanaye, Saint-Louis"
+                 >
+   
+                 @if (formulaire.controls.localisation.touched && formulaire.controls.localisation.invalid) {
+                   <small>La localisation est obligatoire.</small>
+                 }
+               </div>
+   
+             </div>
+           </div>
+         }
+   
+         <div class="information-invitation">
+           <span class="icone-information">ⓘ</span>
+   
+           <p>
+             Après la création du compte, une invitation sera envoyée à l'adresse
+             e-mail renseignée. L'utilisateur pourra définir lui-même son mot de passe.
+           </p>
+         </div>
+   
+         <div class="actions-formulaire">
+   
+           <button
+             class="bouton-annuler"
+             type="button"
+             (click)="retourListe()"
+           >
+             Annuler
+           </button>
+   
+           <button
+             class="bouton-enregistrer"
+             type="submit"
+             [disabled]="chargement"
+           >
+             {{ chargement ? 'Création en cours...' : 'Créer le compte' }}
+           </button>
+   
+         </div>
+   
+       </form>
+     </div>
+   </div>
