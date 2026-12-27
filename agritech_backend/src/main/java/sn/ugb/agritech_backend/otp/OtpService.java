@@ -80,7 +80,7 @@ public class OtpService {
         );
     }
 
-    @Transactional
+    @Transactional(noRollbackFor = ResponseStatusException.class)
     public void verifierOtp(Long idUtilisateur, String code) {
 
         if (code == null || !code.matches("\\d{6}")) {

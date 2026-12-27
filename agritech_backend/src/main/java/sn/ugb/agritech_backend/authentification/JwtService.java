@@ -45,6 +45,7 @@ public class JwtService {
         this.dureeExpiration = dureeExpiration;
     }
 
+    // Génération du véritable token d'accès
     public String genererToken(Utilisateur utilisateur) {
 
         Instant maintenant = Instant.now();
@@ -58,7 +59,30 @@ public class JwtService {
             .subject(utilisateur.getEmail())
             .claim("idUtilisateur", utilisateur.getIdUtilisateur())
             .claim("role", nomRole)
+            .claim("purpose", "ACCESS")
             .build();
+
+        return encoderToken(claims);
+    }
+
+    // Génération du token temporaire pour la vérification OTP
+    public String genererTokenOtp(Utilisateur utilisateur) {
+
+        Instant maintenant = Instant.now();
+
+        JwtClaimsSet claims = JwtClaimsSet.builder()
+            .issuer("AgriDecision")
+            .issuedAt(maintenant)
+            .expiresAt(maintenant.plusSeconds(300))
+            .subject(utilisateur.getEmail())
+            .claim("idUtilisateur", utilisateur.getIdUtilisateur())
+            .claim("purpose", "OTP")
+            .build();
+
+        return encoderToken(claims);
+    }
+
+    private String encoderToken(JwtClaimsSet claims) {
 
         JwsHeader entete = JwsHeader.with(MacAlgorithm.HS256).build();
 
