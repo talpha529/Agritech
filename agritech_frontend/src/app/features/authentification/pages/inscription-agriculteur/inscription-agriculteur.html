@@ -1,0 +1,259 @@
+
+<div class="page-inscription">
+
+  <!-- Panneau gauche -->
+  <section class="panneau-presentation">
+
+    <div class="identite">
+      <div class="logo">AG</div>
+
+      <div>
+        <h1>AgriDécision</h1>
+        <span>VALLÉE DU FLEUVE SÉNÉGAL</span>
+      </div>
+    </div>
+
+    <div class="texte-presentation">
+      <span class="surtitre">REJOIGNEZ LE RÉSEAU</span>
+
+      <h2>Cultivons l'innovation, ensemble.</h2>
+
+      <p>
+        Créez votre espace pour accéder aux outils d'aide à la décision
+        conçus pour la vallée.
+      </p>
+
+      <div class="indicateurs">
+        <span><strong>2FA</strong> Accès sécurisé</span>
+        <span><strong>24/7</strong> Données disponibles</span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Panneau droit -->
+  <section class="panneau-formulaire">
+
+    <div class="carte-inscription">
+
+      <a routerLink="/connexion" class="retour">
+        ← Retour à la connexion
+      </a>
+
+      @if (!inscriptionReussie) {
+
+        <div class="entete-formulaire">
+          <span class="surtitre">ESPACE AGRICULTEUR</span>
+          <h2>Créer votre compte</h2>
+          <p>Renseignez vos informations pour rejoindre la plateforme.</p>
+        </div>
+
+        <div class="information">
+          <span>✓</span>
+          <p>
+            Votre compte sera activé après validation par l'administrateur.
+          </p>
+        </div>
+
+        @if (messageErreur) {
+          <div class="message-erreur">
+            {{ messageErreur }}
+          </div>
+        }
+
+        <form
+          [formGroup]="formulaire"
+          (ngSubmit)="creerCompte()"
+          novalidate
+        >
+
+          <div class="grille-champs">
+
+            <div class="champ">
+              <label for="prenom">Prénom *</label>
+              <input id="prenom" type="text"
+                formControlName="prenom" placeholder="Votre prénom">
+
+              @if (formulaire.controls.prenom.touched &&
+                   formulaire.controls.prenom.invalid) {
+                <small>Le prénom est obligatoire.</small>
+              }
+            </div>
+
+            <div class="champ">
+              <label for="nom">Nom *</label>
+              <input id="nom" type="text"
+                formControlName="nom" placeholder="Votre nom">
+
+              @if (formulaire.controls.nom.touched &&
+                   formulaire.controls.nom.invalid) {
+                <small>Le nom est obligatoire.</small>
+              }
+            </div>
+
+            <div class="champ">
+              <label for="email">Adresse e-mail *</label>
+              <input id="email" type="email"
+                formControlName="email"
+                placeholder="exemple@email.sn">
+
+              @if (formulaire.controls.email.touched &&
+                   formulaire.controls.email.invalid) {
+                <small>Veuillez saisir une adresse e-mail valide.</small>
+              }
+            </div>
+
+            <div class="champ">
+              <label for="telephone">Téléphone *</label>
+              <input id="telephone" type="tel"
+                formControlName="telephone"
+                placeholder="+221 77 000 00 00">
+
+              @if (formulaire.controls.telephone.touched &&
+                   formulaire.controls.telephone.invalid) {
+                <small>Le téléphone est obligatoire.</small>
+              }
+            </div>
+
+            <div class="champ">
+              <label for="localisation">Localité *</label>
+              <input id="localisation" type="text"
+                formControlName="localisation"
+                placeholder="Ex : Saint-Louis">
+
+              @if (formulaire.controls.localisation.touched &&
+                   formulaire.controls.localisation.invalid) {
+                <small>La localité est obligatoire.</small>
+              }
+            </div>
+
+            <div class="champ">
+              <label for="nomExploitation">Organisation / Exploitation *</label>
+              <input id="nomExploitation" type="text"
+                formControlName="nomExploitation"
+                placeholder="Nom de votre exploitation">
+
+              @if (formulaire.controls.nomExploitation.touched &&
+                   formulaire.controls.nomExploitation.invalid) {
+                <small>Ce champ est obligatoire.</small>
+              }
+            </div>
+
+            <div class="champ champ-complet">
+              <label for="adresse">Adresse *</label>
+              <input id="adresse" type="text"
+                formControlName="adresse"
+                placeholder="Commune, village ou quartier">
+
+              @if (formulaire.controls.adresse.touched &&
+                   formulaire.controls.adresse.invalid) {
+                <small>L'adresse est obligatoire.</small>
+              }
+            </div>
+
+            <div class="champ">
+              <label for="motDePasse">Mot de passe *</label>
+
+              <div class="champ-mot-de-passe">
+                <input id="motDePasse"
+                  [type]="afficherMotDePasse ? 'text' : 'password'"
+                  formControlName="motDePasse"
+                  placeholder="8 caractères minimum">
+
+                <button type="button"
+                  class="bouton-oeil"
+                  (click)="afficherMotDePasse = !afficherMotDePasse">
+                  {{ afficherMotDePasse ? 'Masquer' : 'Voir' }}
+                </button>
+              </div>
+
+              @if (formulaire.controls.motDePasse.touched &&
+                   formulaire.controls.motDePasse.invalid) {
+                <small>8 caractères minimum sont requis.</small>
+              }
+            </div>
+
+            <div class="champ">
+              <label for="confirmationMotDePasse">
+                Confirmer le mot de passe *
+              </label>
+
+              <div class="champ-mot-de-passe">
+                <input id="confirmationMotDePasse"
+                  [type]="afficherConfirmation ? 'text' : 'password'"
+                  formControlName="confirmationMotDePasse"
+                  placeholder="Répétez le mot de passe">
+
+                <button type="button"
+                  class="bouton-oeil"
+                  (click)="afficherConfirmation = !afficherConfirmation">
+                  {{ afficherConfirmation ? 'Masquer' : 'Voir' }}
+                </button>
+              </div>
+
+              @if (formulaire.controls.confirmationMotDePasse.touched &&
+                   formulaire.hasError('motsDePasseDifferents')) {
+                <small>Les mots de passe ne correspondent pas.</small>
+              }
+            </div>
+
+          </div>
+
+          <label class="conditions">
+            <input type="checkbox" formControlName="accepterConditions">
+            <span>
+              J'accepte les conditions d'utilisation et la politique
+              de confidentialité de la plateforme.
+            </span>
+          </label>
+
+          @if (formulaire.controls.accepterConditions.touched &&
+               formulaire.controls.accepterConditions.invalid) {
+            <small class="erreur-conditions">
+              Vous devez accepter les conditions pour continuer.
+            </small>
+          }
+
+          <button
+            type="submit"
+            class="bouton-creer"
+            [disabled]="chargement"
+          >
+            {{ chargement ? 'Création en cours...' : 'Créer mon compte →' }}
+          </button>
+
+        </form>
+
+      } @else {
+
+        <div class="confirmation-inscription">
+          <div class="icone-succes">✓</div>
+
+          <span class="surtitre">INSCRIPTION ENREGISTRÉE</span>
+
+          <h2>Bienvenue sur AgriDécision !</h2>
+
+          <p>
+            Votre demande d'inscription a été enregistrée.
+            Votre compte est en attente de validation par
+            l'administrateur.
+          </p>
+
+          <button type="button"
+            class="bouton-creer"
+            (click)="retournerConnexion()">
+            Retour à la connexion
+          </button>
+        </div>
+
+      }
+
+    </div>
+
+    <footer>
+      © 2026 AgriDécision · Plateforme institutionnelle de recherche agricole
+    </footer>
+
+  </section>
+
+</div>

@@ -1,0 +1,397 @@
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.page-inscription {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 48% 52%;
+  background: #073c29;
+  font-family: Arial, sans-serif;
+}
+
+/* Panneau de présentation */
+
+.panneau-presentation {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px;
+  color: white;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(15, 62, 43, 0.55),
+      rgba(3, 47, 30, 0.82)
+    ),
+    url('/images/vallee-senegal.jpg') center / cover no-repeat,
+    #527b61;
+}
+
+.identite {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo {
+  width: 70px;
+  height: 70px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: white;
+  color: #08733d;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.identite h1 {
+  margin: 0 0 6px;
+  font-size: 21px;
+}
+
+.identite span {
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.texte-presentation {
+  max-width: 490px;
+  margin-bottom: 20px;
+}
+
+.surtitre {
+  color: #77a96d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.texte-presentation .surtitre {
+  color: #d9d17b;
+}
+
+.texte-presentation h2 {
+  max-width: 440px;
+  margin: 24px 0 16px;
+  font-size: clamp(30px, 3.4vw, 44px);
+  line-height: 1.2;
+}
+
+.texte-presentation p {
+  max-width: 430px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #e1e9e2;
+}
+
+.indicateurs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 65px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255,255,255,0.3);
+  font-size: 11px;
+}
+
+.indicateurs strong {
+  margin-right: 6px;
+}
+
+/* Panneau formulaire */
+
+.panneau-formulaire {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background: #083e2b;
+}
+
+.carte-inscription {
+  width: 100%;
+  max-width: 600px;
+  padding: 42px 38px;
+  border-radius: 22px;
+  background: #f8faf6;
+  box-sizing: border-box;
+}
+
+.retour {
+  display: inline-block;
+  margin-bottom: 25px;
+  color: #53645a;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.retour:hover {
+  color: #08733d;
+}
+
+.entete-formulaire {
+  margin-bottom: 23px;
+}
+
+.entete-formulaire h2 {
+  margin: 12px 0 9px;
+  color: #1c2c22;
+  font-size: 27px;
+}
+
+.entete-formulaire p {
+  margin: 0;
+  color: #788179;
+  font-size: 13px;
+}
+
+.information {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding: 13px;
+  border: 1px solid #d8e8d7;
+  border-radius: 10px;
+  background: #edf5eb;
+}
+
+.information span {
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #65a75c;
+  color: white;
+  font-weight: bold;
+}
+
+.information p {
+  margin: 0;
+  color: #536d56;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Champs */
+
+.grille-champs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px 16px;
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 7px;
+}
+
+.champ-complet {
+  grid-column: 1 / -1;
+}
+
+.champ label {
+  color: #39483d;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.champ input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  height: 43px;
+  padding: 0 13px;
+  border: 1px solid #d7ded7;
+  border-radius: 9px;
+  outline: none;
+  background: white;
+  color: #27362c;
+  font-size: 12px;
+}
+
+.champ input:focus {
+  border-color: #267a4c;
+  box-shadow: 0 0 0 3px rgba(38, 122, 76, 0.09);
+}
+
+.champ small,
+.erreur-conditions {
+  color: #bd3932;
+  font-size: 10px;
+}
+
+.champ-mot-de-passe {
+  position: relative;
+}
+
+.champ-mot-de-passe input {
+  padding-right: 65px;
+}
+
+.bouton-oeil {
+  position: absolute;
+  top: 50%;
+  right: 9px;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #56735f;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+/* Conditions et bouton */
+
+.conditions {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 21px 0 8px;
+  color: #69736b;
+  font-size: 10px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.conditions input {
+  margin-top: 2px;
+  accent-color: #08733d;
+}
+
+.bouton-creer {
+  width: 100%;
+  min-height: 43px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 9px;
+  background: #087342;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.bouton-creer:hover:not(:disabled) {
+  background: #065d35;
+}
+
+.bouton-creer:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Messages */
+
+.message-erreur {
+  margin-bottom: 18px;
+  padding: 12px;
+  border: 1px solid #f1d0ce;
+  border-radius: 8px;
+  background: #fff0ef;
+  color: #a52c24;
+  font-size: 12px;
+}
+
+.confirmation-inscription {
+  padding: 25px 5px;
+  text-align: center;
+}
+
+.confirmation-inscription h2 {
+  color: #263b2a;
+  font-size: 25px;
+}
+
+.confirmation-inscription p {
+  color: #68766d;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.icone-succes {
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  background: #e0f0df;
+  color: #287747;
+  font-size: 28px;
+}
+
+.panneau-formulaire footer {
+  max-width: 600px;
+  margin-top: 25px;
+  color: #b8c9bd;
+  font-size: 10px;
+  text-align: center;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .page-inscription {
+    grid-template-columns: 40% 60%;
+  }
+
+  .panneau-presentation {
+    padding: 25px;
+  }
+
+  .carte-inscription {
+    padding: 30px 24px;
+  }
+}
+
+@media (max-width: 650px) {
+  .page-inscription {
+    display: block;
+  }
+
+  .panneau-presentation {
+    min-height: 230px;
+    padding: 22px;
+  }
+
+  .texte-presentation {
+    margin-top: 40px;
+  }
+
+  .texte-presentation h2 {
+    font-size: 27px;
+  }
+
+  .indicateurs {
+    margin-top: 25px;
+  }
+
+  .panneau-formulaire {
+    padding: 18px 12px;
+  }
+
+  .carte-inscription {
+    padding: 27px 20px;
+    border-radius: 15px;
+  }
+
+  .grille-champs {
+    grid-template-columns: 1fr;
+  }
+
+  .champ-complet {
+    grid-column: auto;
+  }
+}

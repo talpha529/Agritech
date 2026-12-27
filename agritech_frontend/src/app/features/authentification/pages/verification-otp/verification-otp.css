@@ -1,0 +1,295 @@
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.page-otp {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 48% 52%;
+  font-family: Arial, sans-serif;
+  background: #0c3b28;
+}
+
+.panneau-gauche {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px 36px;
+  color: white;
+  background:
+    linear-gradient(rgba(13, 63, 38, .65), rgba(5, 47, 28, .78)),
+    linear-gradient(135deg, #638b67, #173e29);
+}
+
+.identite {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo {
+  width: 80px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: white;
+  color: #16733e;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.identite h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.identite span {
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.presentation {
+  max-width: 500px;
+  margin-bottom: 15px;
+}
+
+.surtitre {
+  color: #e4c75c;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.presentation h1 {
+  margin: 22px 0;
+  font-size: clamp(27px, 3vw, 38px);
+  line-height: 1.2;
+}
+
+.presentation p {
+  max-width: 450px;
+  line-height: 1.8;
+  color: #e4e9e3;
+  font-size: 14px;
+}
+
+.informations {
+  display: flex;
+  gap: 30px;
+  margin-top: 45px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,.25);
+  font-size: 11px;
+}
+
+.informations strong {
+  margin-right: 6px;
+}
+
+.panneau-droit {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 35px;
+  position: relative;
+  background: #0c3b28;
+}
+.panneau-gauche {
+     position: relative;
+     display: flex;
+     flex-direction: column;
+     justify-content: space-between;
+     padding: 40px 36px;
+     color: white;
+   
+     background:
+       linear-gradient(
+         rgba(13, 63, 38, 0.55),
+         rgba(5, 47, 28, 0.78)
+       ),
+       url('/images/vallee-senegal.jpg') center / cover no-repeat;
+   }
+.carte-otp {
+  width: 100%;
+  max-width: 455px;
+  padding: 38px 35px;
+  border-radius: 20px;
+  background: #f8faf6;
+  text-align: center;
+  box-shadow: 0 12px 35px rgba(0,0,0,.12);
+}
+
+.icone-email {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 22px;
+  border-radius: 14px;
+  background: #eaf3e8;
+  color: #176b3d;
+  font-size: 27px;
+}
+
+.surtitre-vert {
+  color: #719c60;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.carte-otp h2 {
+  margin: 17px 0;
+  color: #26382d;
+  font-size: 24px;
+}
+
+.description {
+  margin: 0 auto 30px;
+  color: #81877f;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.description strong {
+  display: block;
+  color: #344638;
+  margin-top: 4px;
+}
+
+.champ {
+  margin-bottom: 20px;
+}
+
+.champ input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 62px;
+  border: 1px solid #dce3dc;
+  border-radius: 10px;
+  background: white;
+  text-align: center;
+  font-size: 25px;
+  letter-spacing: 14px;
+  padding-left: 14px;
+  outline: none;
+}
+
+.champ input:focus {
+  border-color: #187344;
+}
+
+.champ small {
+  display: block;
+  margin-top: 8px;
+  color: #c62828;
+  font-size: 12px;
+}
+
+button {
+  cursor: pointer;
+}
+
+form > button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 9px;
+  background: #167344;
+  color: white;
+  font-weight: bold;
+}
+
+form > button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.expiration {
+  margin-top: 24px;
+  color: #7d847c;
+  font-size: 12px;
+}
+
+.expiration strong {
+  margin-left: 5px;
+  color: #26382d;
+}
+
+.statut {
+  margin-top: 13px;
+  color: #7d847c;
+  font-size: 11px;
+}
+
+.point {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: #d7bb3b;
+}
+
+.bouton-changer {
+  margin-top: 28px;
+  border: none;
+  background: transparent;
+  color: #829087;
+  font-size: 12px;
+}
+
+.message-erreur {
+  margin-bottom: 15px;
+  padding: 11px;
+  border-radius: 7px;
+  background: #ffebee;
+  color: #c62828;
+  font-size: 12px;
+}
+
+footer {
+  position: absolute;
+  bottom: 15px;
+  color: #c4d0c7;
+  font-size: 10px;
+  text-align: center;
+}
+
+@media (max-width: 850px) {
+  .page-otp {
+    grid-template-columns: 1fr;
+  }
+
+  .panneau-gauche {
+    display: none;
+  }
+
+  .panneau-droit {
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .carte-otp {
+    padding: 30px 22px;
+  }
+
+  footer {
+    position: static;
+    margin-top: 25px;
+  }
+}
+.panneau-gauche {
+     display: flex;
+     min-height: 280px;
+     padding: 25px;
+   }
+   
+   .presentation {
+     margin-top: 45px;
+   }

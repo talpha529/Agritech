@@ -1,0 +1,197 @@
+
+<div class="page-connexion">
+
+  <!-- Panneau gauche : identité AgriDécision -->
+  <section class="panneau-presentation">
+
+    <div class="identite">
+      <img
+        src="/images/logo-agridecision.png"
+        alt="Logo AgriDécision"
+        class="logo"
+      >
+
+      <div class="identite-texte">
+        <h1>AgriDécision</h1>
+        <span>VALLÉE DU FLEUVE SÉNÉGAL</span>
+      </div>
+    </div>
+
+    <div class="texte-presentation">
+
+      <div class="surtitre">
+        <span></span>
+        RECHERCHE & INNOVATION
+      </div>
+
+      <h2>
+        La donnée au service d'une agriculture résiliente.
+      </h2>
+
+      <p>
+        Des outils scientifiques pour accompagner chaque décision,
+        de la parcelle au territoire.
+      </p>
+
+      <div class="indicateurs">
+        <div><strong>2FA</strong> Accès sécurisé</div>
+        <div><strong>24/7</strong> Données disponibles</div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Panneau droit : connexion -->
+  <section class="panneau-formulaire">
+
+    <div class="carte-connexion">
+
+      <div class="titre">
+        <span class="surtitre">BIENVENUE</span>
+
+        <h2>Connectez-vous</h2>
+
+        <p>
+          Accédez à votre espace d'aide à la décision agricole.
+        </p>
+      </div>
+
+      <form [formGroup]="formulaire" (ngSubmit)="seConnecter()">
+
+        <div class="champ">
+          <label for="email">Adresse e-mail *</label>
+
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="nom@organisation.sn"
+            autocomplete="email"
+          >
+
+          @if (
+            formulaire.controls.email.touched &&
+            formulaire.controls.email.invalid
+          ) {
+            <small>
+              Veuillez saisir une adresse e-mail valide.
+            </small>
+          }
+        </div>
+
+        <div class="champ">
+          <div class="entete-champ">
+            <label for="motDePasse">Mot de passe *</label>
+            <a routerLink="/mot-de-passe-oublie" class="lien-mot-de-passe-oublie">
+              Mot de passe oublié ?
+            </a>
+          </div>
+
+          <input
+            id="motDePasse"
+            type="password"
+            formControlName="motDePasse"
+            placeholder="Votre mot de passe"
+            autocomplete="current-password"
+          >
+
+          @if (
+            formulaire.controls.motDePasse.touched &&
+            formulaire.controls.motDePasse.invalid
+          ) {
+            <small>
+              Le mot de passe est obligatoire.
+            </small>
+          }
+        </div>
+
+        @if (erreur) {
+          <div class="message-erreur">
+            {{ erreur }}
+          </div>
+        }
+
+        <button
+          type="submit"
+          class="bouton-connexion"
+          [disabled]="chargement"
+        >
+          @if (chargement) {
+            Connexion en cours...
+          } @else {
+            Se connecter <span>›</span>
+          }
+        </button>
+
+      </form>
+
+      <div class="separateur">
+        <span></span>
+        <small>OU</small>
+        <span></span>
+      </div>
+
+      <div class="lien-inscription">
+        <span>Vous êtes agriculteur ?</span>
+        <a routerLink="/inscription">Créer un compte</a>
+      </div>
+
+      <!-- Explication de la double authentification -->
+      <div class="bloc-securite">
+
+        <div class="securite-entete">
+          <div class="icone-securite">✓</div>
+
+          <div>
+            <h3>Comment fonctionne la double authentification ?</h3>
+            <p>Une protection obligatoire en trois étapes.</p>
+          </div>
+        </div>
+
+        <div class="etape-securite">
+          <span class="numero-etape">1</span>
+
+          <div>
+            <h4>Identifiez-vous</h4>
+            <p>
+              Saisissez votre adresse e-mail et votre mot de passe.
+            </p>
+          </div>
+        </div>
+
+        <div class="etape-securite">
+          <span class="numero-etape">2</span>
+
+          <div>
+            <h4>Recevez votre code</h4>
+            <p>
+              Un code unique à six chiffres vous est envoyé par e-mail.
+              Il reste valide pendant cinq minutes.
+            </p>
+          </div>
+        </div>
+
+        <div class="etape-securite">
+          <span class="numero-etape">3</span>
+
+          <div>
+            <h4>Confirmez votre accès</h4>
+            <p>
+              Saisissez le code reçu pour accéder à l'espace
+              correspondant à votre rôle.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <footer>
+      © 2026 AgriDécision · Plateforme institutionnelle de recherche agricole
+    </footer>
+
+  </section>
+
+</div>

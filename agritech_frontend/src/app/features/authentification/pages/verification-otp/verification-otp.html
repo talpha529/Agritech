@@ -1,0 +1,111 @@
+
+<div class="page-otp">
+
+  <section class="panneau-gauche">
+     <div class="identite">
+          <img
+            src="/images/logo-agridecision.png"
+            alt="Logo AgriDécision"
+            class="logo"
+          >
+    
+          <div class="identite-texte">
+            <h1>AgriDécision</h1>
+            <span>VALLÉE DU FLEUVE SÉNÉGAL</span>
+          </div>
+        </div>
+
+    <div class="presentation">
+      <span class="surtitre">ACCÈS SÉCURISÉ</span>
+      <h1>Vos données agricoles<br> sont protégées.</h1>
+      <p>
+        La double authentification garantit un accès fiable
+        aux informations de votre exploitation.
+      </p>
+
+      <div class="informations">
+        <span><strong>2FA</strong> Accès sécurisé</span>
+        <span><strong>24/7</strong> Données disponibles</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panneau-droit">
+
+    <div class="carte-otp">
+
+      <div class="icone-email">✉</div>
+
+      <span class="surtitre-vert">DOUBLE AUTHENTIFICATION</span>
+
+      <h2>Vérification de votre identité</h2>
+
+      <p class="description">
+        Nous avons envoyé un code à six chiffres à
+        <strong>{{ emailMasque }}</strong>
+      </p>
+
+      <form [formGroup]="formulaire" (ngSubmit)="verifierCode()">
+
+        <div class="champ">
+          <input
+            type="text"
+            inputmode="numeric"
+            maxlength="6"
+            formControlName="code"
+            placeholder="••••••"
+            autocomplete="one-time-code"
+            aria-label="Code de vérification à six chiffres"
+          />
+
+          @if (formulaire.controls.code.touched &&
+               formulaire.controls.code.invalid) {
+            <small>Veuillez saisir les six chiffres du code.</small>
+          }
+        </div>
+
+        @if (erreur) {
+          <div class="message-erreur">{{ erreur }}</div>
+        }
+
+        <button
+          type="submit"
+          [disabled]="chargement || tempsRestant <= 0"
+        >
+          @if (chargement) {
+            Vérification en cours...
+          } @else {
+            Vérifier le code
+          }
+        </button>
+
+      </form>
+
+      <div class="expiration">
+        <span>♙</span>
+        Le code expire dans
+        <strong>{{ obtenirTempsFormate() }}</strong>
+      </div>
+
+      <div class="statut">
+        <span class="point"></span>
+        Code envoyé par e-mail
+      </div>
+
+      <button
+        type="button"
+        class="bouton-changer"
+        (click)="changerCompte()"
+      >
+        ‹ &nbsp; Changer de compte
+      </button>
+
+    </div>
+
+    <footer>
+      © 2026 AgriDécision - Plateforme institutionnelle de recherche agricole
+    </footer>
+
+  </section>
+
+</div>

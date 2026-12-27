@@ -1,0 +1,454 @@
+
+:host {
+  display: block;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+.page-connexion {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 48% 52%;
+  background: #083e2b;
+}
+
+/* =================================
+   PANNEAU GAUCHE
+================================= */
+
+.panneau-presentation {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px;
+  box-sizing: border-box;
+  color: white;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(22, 67, 47, 0.55),
+      rgba(3, 47, 30, 0.78)
+    ),
+    url('/images/vallee-senegal.jpg') center / cover no-repeat,
+    #527b61;
+}
+
+.identite {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.logo {
+  width: 80px;
+  height: 68px;
+  object-fit: contain;
+  padding: 5px;
+  border-radius: 13px;
+  background: white;
+  box-sizing: border-box;
+}
+
+.identite-texte h1 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.identite-texte span {
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.texte-presentation {
+  max-width: 470px;
+  margin-bottom: 18px;
+}
+
+.surtitre {
+  color: #659b58;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.texte-presentation .surtitre {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #e3d47e;
+}
+
+.texte-presentation .surtitre span {
+  width: 28px;
+  height: 2px;
+  background: #d9ce70;
+}
+
+.texte-presentation h2 {
+  margin: 25px 0 17px;
+  max-width: 450px;
+  font-size: clamp(30px, 3.5vw, 44px);
+  line-height: 1.18;
+  font-weight: 700;
+}
+
+.texte-presentation p {
+  max-width: 440px;
+  color: #e3eae4;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.indicateurs {
+  display: flex;
+  gap: 25px;
+  margin-top: 60px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: 11px;
+  color: #e4ebe5;
+}
+
+.indicateurs strong {
+  margin-right: 5px;
+  color: white;
+}
+
+/* =================================
+   PANNEAU DROIT
+================================= */
+
+.panneau-formulaire {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 25px;
+  box-sizing: border-box;
+  background: #083e2b;
+}
+
+.carte-connexion {
+  width: 100%;
+  max-width: 520px;
+  padding: 38px 35px;
+  border-radius: 22px;
+  box-sizing: border-box;
+  background: #f8faf6;
+}
+
+/* =================================
+   TITRE
+================================= */
+
+.titre {
+  margin-bottom: 28px;
+}
+
+.titre h2 {
+  margin: 14px 0 10px;
+  color: #1c2c22;
+  font-size: 27px;
+}
+
+.titre p {
+  margin: 0;
+  color: #788179;
+  font-size: 13px;
+}
+
+/* =================================
+   FORMULAIRE
+================================= */
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 17px;
+}
+
+.champ label {
+  color: #39483d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.entete-champ {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lien-mot-de-passe-oublie {
+  color: #176c40;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lien-mot-de-passe-oublie:hover {
+  text-decoration: underline;
+}
+
+.champ input {
+  width: 100%;
+  height: 42px;
+  padding: 0 13px;
+  box-sizing: border-box;
+  border: 1px solid #d7ded7;
+  border-radius: 10px;
+  outline: none;
+  background: white;
+  color: #27362c;
+  font-size: 13px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.champ input:focus {
+  border-color: #267a4c;
+  box-shadow: 0 0 0 3px rgba(38, 122, 76, 0.09);
+}
+
+.champ small {
+  color: #bd3932;
+  font-size: 11px;
+}
+
+/* =================================
+   ERREUR
+================================= */
+
+.message-erreur {
+  margin-bottom: 15px;
+  padding: 12px;
+  border: 1px solid #f1d0ce;
+  border-radius: 8px;
+  background: #fff0ef;
+  color: #a52c24;
+  font-size: 12px;
+}
+
+/* =================================
+   BOUTON CONNEXION
+================================= */
+
+.bouton-connexion {
+  width: 100%;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 7px;
+  border: none;
+  border-radius: 9px;
+  background: #087342;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.bouton-connexion:hover:not(:disabled) {
+  background: #065d35;
+}
+
+.bouton-connexion:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.bouton-connexion span {
+  font-size: 20px;
+}
+
+/* =================================
+   SEPARATEUR ET INSCRIPTION
+================================= */
+
+.separateur {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 22px 0;
+}
+
+.separateur span {
+  flex: 1;
+  height: 1px;
+  background: #dce3dc;
+}
+
+.separateur small {
+  color: #89938a;
+  font-size: 10px;
+}
+
+.lien-inscription {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 25px;
+  color: #69736b;
+  font-size: 12px;
+}
+
+.lien-inscription a {
+  color: #176c40;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.lien-inscription a:hover {
+  text-decoration: underline;
+}
+
+/* =================================
+   DOUBLE AUTHENTIFICATION
+================================= */
+
+.bloc-securite {
+  padding: 16px;
+  border: 1px solid #d8e8d7;
+  border-radius: 13px;
+  background: #edf5eb;
+}
+
+.securite-entete {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.icone-securite {
+  width: 33px;
+  height: 33px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: white;
+  color: #287747;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.securite-entete h3 {
+  margin: 0 0 5px;
+  color: #34483a;
+  font-size: 11px;
+}
+
+.securite-entete p {
+  margin: 0;
+  color: #7b897c;
+  font-size: 10px;
+}
+
+.etape-securite {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin-top: 13px;
+}
+
+.numero-etape {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #187343;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.etape-securite h4 {
+  margin: 0 0 4px;
+  color: #34483a;
+  font-size: 10px;
+}
+
+.etape-securite p {
+  margin: 0;
+  color: #718075;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* =================================
+   PIED DE PAGE
+================================= */
+
+.panneau-formulaire footer {
+  max-width: 520px;
+  margin-top: 25px;
+  color: #b8c9bd;
+  font-size: 10px;
+  text-align: center;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 900px) {
+  .page-connexion {
+    grid-template-columns: 40% 60%;
+  }
+
+  .panneau-presentation {
+    padding: 25px;
+  }
+
+  .carte-connexion {
+    padding: 30px 24px;
+  }
+}
+
+@media (max-width: 650px) {
+  .page-connexion {
+    display: block;
+  }
+
+  .panneau-presentation {
+    min-height: 300px;
+    padding: 22px;
+  }
+
+  .texte-presentation {
+    margin-top: 45px;
+  }
+
+  .texte-presentation h2 {
+    font-size: 29px;
+  }
+
+  .indicateurs {
+    margin-top: 25px;
+  }
+
+  .panneau-formulaire {
+    min-height: auto;
+    padding: 22px 12px;
+  }
+
+  .carte-connexion {
+    padding: 28px 20px;
+    border-radius: 15px;
+  }
+
+  .panneau-formulaire footer {
+    line-height: 1.6;
+  }
+}

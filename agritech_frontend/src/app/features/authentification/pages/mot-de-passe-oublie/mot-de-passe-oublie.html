@@ -1,0 +1,141 @@
+<div class="page-recuperation">
+
+  <!-- Panneau gauche : identité AgriDécision -->
+  <section class="panneau-presentation">
+
+    <div class="identite">
+      <img
+        src="/images/logo-agridecision.png"
+        alt="Logo AgriDécision"
+        class="logo"
+      >
+
+      <div class="identite-texte">
+        <h1>AgriDécision</h1>
+        <span>VALLÉE DU FLEUVE SÉNÉGAL</span>
+      </div>
+    </div>
+
+    <div class="texte-presentation">
+
+      <div class="surtitre">
+        <span></span>
+        ACCÈS SÉCURISÉ
+      </div>
+
+      <h2>
+        Vos données agricoles sont protégées.
+      </h2>
+
+      <p>
+        La double authentification garantit un accès fiable aux informations
+        de votre exploitation.
+      </p>
+
+      <div class="indicateurs">
+        <div><strong>2FA</strong> Accès sécurisé</div>
+        <div><strong>24/7</strong> Données disponibles</div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Panneau droit : récupération du compte -->
+  <section class="panneau-formulaire">
+
+    <div class="carte-recuperation">
+
+      <a routerLink="/connexion" class="lien-retour">
+        <span class="chevron" aria-hidden="true">‹</span>
+        Retour à la connexion
+      </a>
+
+      <div class="icone-enveloppe" aria-hidden="true">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="m3 7 9 6 9-6" />
+        </svg>
+      </div>
+
+      <div class="titre">
+        <span class="surtitre">RÉCUPÉRATION DU COMPTE</span>
+
+        <h2>Mot de passe oublié ?</h2>
+
+        <p>
+          Saisissez votre adresse e-mail pour recevoir un lien de réinitialisation.
+        </p>
+      </div>
+
+      <form [formGroup]="formulaire" (ngSubmit)="envoyerDemande()" novalidate>
+
+        <div class="champ">
+          <label for="email">
+            Adresse e-mail <span class="obligatoire">*</span>
+          </label>
+
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="nom@organisation.sn"
+            autocomplete="email"
+          >
+
+          @if (
+            formulaire.controls.email.touched &&
+            formulaire.controls.email.invalid
+          ) {
+            @if (formulaire.controls.email.hasError('required')) {
+              <small>L'adresse e-mail est obligatoire.</small>
+            } @else {
+              <small>Veuillez saisir une adresse e-mail valide.</small>
+            }
+          }
+        </div>
+
+        @if (erreur()) {
+          <div class="message-erreur" role="alert">
+            {{ erreur() }}
+          </div>
+        }
+
+        @if (messageConfirmation()) {
+          <div class="message-succes" role="status">
+            {{ messageConfirmation() }}
+          </div>
+        }
+
+        <button
+          type="submit"
+          class="bouton-envoyer"
+          [disabled]="chargement()"
+        >
+          @if (chargement()) {
+            Envoi en cours...
+          } @else {
+            Envoyer le lien de réinitialisation
+          }
+        </button>
+
+      </form>
+
+    </div>
+
+    <footer>
+      © 2026 AgriDécision · Plateforme institutionnelle de recherche agricole
+    </footer>
+
+  </section>
+
+</div>
