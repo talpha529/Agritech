@@ -1,4 +1,4 @@
-:host {
+﻿:host {
  display: block;
  min-height: 100vh;
 }
@@ -215,4 +215,44 @@
  .zone-contenu {
    padding: 15px;
  }
+}
+
+/* NAVIGATION DES SITES ET PARCELLES */
+
+.navigation a {
+  position: relative;
+}
+
+.navigation a.actif {
+  background-color: #245D43;
+  color: white;
+  font-weight: 600;
+}
+
+.navigation a.actif::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20%;
+  height: 60%;
+  width: 3px;
+  background-color: #A5D6B7;
+  border-radius: 0 4px 4px 0;
+}
+
+/* SCROLL DE LA BARRE LATERALE */
+
+.barre-laterale {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+/* ADAPTATION PETITS ECRANS */
+
+@media (max-width: 768px) {
+  .barre-laterale {
+    height: 100vh;
+  }
 }

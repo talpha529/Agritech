@@ -1,6 +1,6 @@
+
 <div class="administration">
 
-  <!-- Barre latérale -->
   <aside class="barre-laterale">
 
     <div class="logo">
@@ -23,7 +23,33 @@
       <a routerLink="/utilisateurs" routerLinkActive="actif">
         <span class="icone">♙</span>
         <span>Utilisateurs</span>
-        <span class="nombre">6</span>
+      </a>
+
+      <span class="titre-navigation">SITES ET PARCELLES</span>
+
+      <a routerLink="/sites-parcelles"
+         routerLinkActive="actif"
+         [routerLinkActiveOptions]="{ exact: true }">
+        <span class="icone">▤</span>
+        <span>Vue d'ensemble</span>
+      </a>
+
+      <a routerLink="/sites-parcelles/sites"
+         routerLinkActive="actif">
+        <span class="icone">⌖</span>
+        <span>Sites agricoles</span>
+      </a>
+
+      <a routerLink="/sites-parcelles/parcelles"
+         routerLinkActive="actif">
+        <span class="icone">▧</span>
+        <span>Parcelles agricoles</span>
+      </a>
+
+      <a routerLink="/sites-parcelles/carte"
+         routerLinkActive="actif">
+        <span class="icone">◎</span>
+        <span>Carte des parcelles</span>
       </a>
 
       <span class="titre-navigation">COMMUNICATION</span>
@@ -49,7 +75,6 @@
 
   </aside>
 
-  <!-- Contenu principal -->
   <main class="contenu-principal">
 
     <header class="barre-superieure">
@@ -57,11 +82,14 @@
       <div class="fil-ariane">
         <span>Administration</span>
         <span>/</span>
-        <strong>Utilisateurs</strong>
+        <strong>AgriDécision</strong>
       </div>
 
       <div class="informations-utilisateur">
-        <button class="notification" type="button" aria-label="Notifications">
+
+        <button class="notification"
+                type="button"
+                aria-label="Notifications">
           ♧
         </button>
 
@@ -71,6 +99,7 @@
           <strong>Administrateur</strong>
           <span>Administrateur</span>
         </div>
+
       </div>
 
     </header>

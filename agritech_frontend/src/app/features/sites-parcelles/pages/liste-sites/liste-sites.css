@@ -1,0 +1,275 @@
+
+:host {
+  display: block;
+}
+
+.page-sites {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: #25352D;
+}
+
+.entete-page {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.entete-page h1 {
+  margin: 0 0 8px;
+  font-size: 25px;
+  color: #103F2D;
+}
+
+.entete-page p {
+  margin: 0;
+  color: #87938A;
+  font-size: 13px;
+}
+
+.bouton-ajouter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 7px;
+  background: #176B45;
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.bouton-ajouter:hover {
+  background: #103F2D;
+}
+
+.bouton-ajouter span {
+  font-size: 20px;
+}
+
+.statistiques {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.carte-statistique {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 22px;
+  background: white;
+  border: 1px solid #E8EDE8;
+  border-radius: 10px;
+}
+
+.icone-statistique {
+  width: 43px;
+  height: 43px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.vert {
+  background: #E1F0E6;
+  color: #176B45;
+}
+
+.vert-clair {
+  background: #EAF5EB;
+  color: #398456;
+}
+
+.gris {
+  background: #EEF0EE;
+  color: #68766D;
+}
+
+.carte-statistique div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.carte-statistique span {
+  color: #87938A;
+  font-size: 12px;
+}
+
+.carte-statistique strong {
+  color: #103F2D;
+  font-size: 23px;
+}
+
+.zone-filtres {
+  display: flex;
+  gap: 14px;
+  padding: 18px;
+  background: white;
+  border: 1px solid #E8EDE8;
+  border-radius: 10px;
+}
+
+.champ-recherche {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #DDE5DE;
+  border-radius: 7px;
+  padding: 0 12px;
+}
+
+.champ-recherche span {
+  font-size: 20px;
+  color: #87938A;
+}
+
+.champ-recherche input {
+  width: 100%;
+  height: 40px;
+  border: none;
+  outline: none;
+  font-size: 13px;
+}
+
+.zone-filtres select {
+  min-width: 170px;
+  padding: 0 12px;
+  border: 1px solid #DDE5DE;
+  border-radius: 7px;
+  background: white;
+  color: #25352D;
+  font-size: 13px;
+}
+
+.tableau-conteneur {
+  overflow-x: auto;
+  background: white;
+  border: 1px solid #E8EDE8;
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+thead {
+  background: #F5F7F2;
+}
+
+th {
+  padding: 16px;
+  color: #68766D;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+td {
+  padding: 16px;
+  border-top: 1px solid #EDF0ED;
+  color: #536157;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.identite-site {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.identite-site strong {
+  color: #25352D;
+}
+
+.icone-site {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #E1F0E6;
+  color: #176B45;
+}
+
+.badge-statut {
+  padding: 5px 10px;
+  border-radius: 15px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.badge-statut.actif {
+  background: #E1F0E6;
+  color: #176B45;
+}
+
+.badge-statut.inactif {
+  background: #EEF0EE;
+  color: #68766D;
+}
+
+.action-modifier {
+  color: #176B45;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.action-modifier:hover {
+  text-decoration: underline;
+}
+
+.message-etat,
+.aucun-resultat {
+  padding: 30px;
+  text-align: center;
+  color: #87938A;
+}
+
+.message-erreur {
+  padding: 16px;
+  background: #FCECEC;
+  color: #A52A2A;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.message-erreur button {
+  margin-left: 12px;
+  padding: 7px 12px;
+  border: none;
+  border-radius: 5px;
+  background: #A52A2A;
+  color: white;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .statistiques {
+    grid-template-columns: 1fr;
+  }
+
+  .entete-page {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .zone-filtres {
+    flex-direction: column;
+  }
+
+  .zone-filtres select {
+    height: 40px;
+  }
+}

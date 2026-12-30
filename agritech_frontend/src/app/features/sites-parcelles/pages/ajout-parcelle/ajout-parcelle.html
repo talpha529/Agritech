@@ -1,0 +1,164 @@
+
+<div class="page-ajout-parcelle">
+
+  <div class="entete-page">
+    <div>
+      <h1>Ajouter une parcelle agricole</h1>
+      <p>Enregistrez une nouvelle parcelle dans un site agricole.</p>
+    </div>
+
+    <a routerLink="/sites-parcelles/parcelles" class="bouton-retour">
+      ← Retour aux parcelles
+    </a>
+  </div>
+
+  <form #formulaire="ngForm" (ngSubmit)="enregistrerParcelle()">
+
+    <section class="carte-formulaire">
+
+      <div class="titre-section">
+        <h2>Informations générales</h2>
+        <p>Renseignez les caractéristiques de la parcelle.</p>
+      </div>
+
+      <div class="grille-formulaire">
+
+        <div class="champ">
+          <label for="nom">Nom de la parcelle <span>*</span></label>
+          <input
+            id="nom"
+            type="text"
+            name="nom"
+            [(ngModel)]="parcelle.nom"
+            placeholder="Ex : Parcelle expérimentale 01"
+            required
+          />
+        </div>
+
+        <div class="champ">
+          <label for="idSite">Site agricole <span>*</span></label>
+
+          <select
+            id="idSite"
+            name="idSite"
+            [(ngModel)]="parcelle.idSite"
+            required
+            [disabled]="chargementSites"
+          >
+            <option [ngValue]="0" disabled>
+              {{ chargementSites ? 'Chargement des sites...' : 'Sélectionner un site' }}
+            </option>
+
+            <option
+              *ngFor="let site of sites"
+              [ngValue]="site.idSite"
+            >
+              {{ site.nom }} ({{ site.code }})
+            </option>
+          </select>
+        </div>
+
+        <div class="champ champ-complet">
+          <label for="description">Description</label>
+          <textarea
+            id="description"
+            name="description"
+            [(ngModel)]="parcelle.description"
+            rows="4"
+            placeholder="Description de la parcelle agricole..."
+          ></textarea>
+        </div>
+
+      </div>
+
+    </section>
+
+    
+    <section class="carte-formulaire">
+    
+      <div class="titre-section">
+        <h2>Délimitation géographique</h2>
+        <p>
+          Saisissez les coordonnées des sommets qui délimitent la parcelle.
+        </p>
+      </div>
+    
+      <div class="structure-geojson">
+        <div class="etiquette-geojson">STRUCTURE GEOJSON</div>
+    
+        <div class="ligne-code">
+          <span>{{ '{' }}</span>
+        </div>
+    
+        <div class="ligne-code">
+          <span class="cle">"type"</span>: <span class="valeur">"Polygon"</span>,
+        </div>
+    
+        <div class="ligne-code">
+          <span class="cle">"coordinates"</span>: [[
+        </div>
+    
+        <div class="champ-coordonnees">
+          <label for="coordonneesContour">
+            Coordonnées du contour
+            <span>*</span>
+          </label>
+    
+          <textarea
+            id="coordonneesContour"
+            name="coordonneesContour"
+            [(ngModel)]="coordonneesContour"
+            rows="8"
+            required
+            spellcheck="false"
+            placeholder="[
+      [-16.3017, 16.1436],
+      [-16.3000, 16.1436],
+      [-16.3000, 16.1450],
+      [-16.3017, 16.1450],
+      [-16.3017, 16.1436]
+    ]"
+          ></textarea>
+        </div>
+    
+        <div class="ligne-code">
+          ]]
+        </div>
+    
+        <div class="ligne-code">
+          <span>{{ '}' }}</span>
+        </div>
+      </div>
+    
+      <p class="information">
+        Saisissez les coordonnées dans l'ordre longitude, latitude.
+        Le premier point doit être répété à la fin pour fermer le contour.
+        Le GeoJSON complet sera généré automatiquement.
+      </p>
+    
+    </section>
+    
+
+    <div *ngIf="erreur" class="message-erreur">
+      {{ erreur }}
+    </div>
+
+    <div class="actions-formulaire">
+
+      <a routerLink="/sites-parcelles/parcelles" class="bouton-annuler">
+        Annuler
+      </a>
+
+      <button
+        type="submit"
+        class="bouton-enregistrer"
+        [disabled]="chargement || chargementSites || formulaire.invalid"
+      >
+        {{ chargement ? 'Enregistrement...' : 'Enregistrer la parcelle' }}
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

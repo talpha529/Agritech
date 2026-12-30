@@ -103,6 +103,12 @@
 		    <groupId>org.springframework.boot</groupId>
 		    <artifactId>spring-boot-starter-flyway</artifactId>
 		</dependency>
+
+		<dependency>
+			<groupId>org.locationtech.jts.io</groupId>
+			<artifactId>jts-io-common</artifactId>
+			<version>1.20.0</version>
+		 </dependency>
 		
 		<!-- Extension PostgreSQL -->
 		<dependency>

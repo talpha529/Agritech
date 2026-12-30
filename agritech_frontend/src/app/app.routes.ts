@@ -13,7 +13,12 @@ import { MotDePasseOublie } from './features/authentification/pages/mot-de-passe
 import { AjoutUtilisateur } from './features/utilisateurs/pages/ajout-utilisateur/ajout-utilisateur';
 import { authGuard } from './core/guards/auth.guard';
 import { roleGuard } from './core/guards/role.guard';
-
+import { ListeSites } from './features/sites-parcelles/pages/liste-sites/liste-sites';
+import { AjoutSite } from './features/sites-parcelles/pages/ajout-site/ajout-site';
+import { ModificationSite } from './features/sites-parcelles/pages/modification-site/modification-site';
+import { ListeParcelles } from './features/sites-parcelles/pages/liste-parcelles/liste-parcelles';
+import { AjoutParcelle } from './features/sites-parcelles/pages/ajout-parcelle/ajout-parcelle';
+import { ModificationParcelle } from './features/sites-parcelles/pages/modification-parcelle/modification-parcelle';
 export const routes: Routes = [
 
   // Routes publiques : toujours avant l'administration
@@ -64,7 +69,32 @@ export const routes: Routes = [
       {
         path: 'utilisateurs/:id/modifier',
         component: ModificationUtilisateur
+      },
+      {
+        path: 'sites-parcelles/sites',
+        component: ListeSites
+      },
+      {
+        path: 'sites-parcelles/sites/ajouter',
+        component: AjoutSite
+      },
+      {
+        path: 'sites-parcelles/sites/:id/modifier',
+        component: ModificationSite
+      },
+      {
+        path: 'sites-parcelles/parcelles',
+        component: ListeParcelles
+      },
+      {
+        path: 'sites-parcelles/parcelles/ajouter',
+        component: AjoutParcelle
+      },
+      {
+        path: 'sites-parcelles/parcelles/:id/modifier',
+        component: ModificationParcelle
       }
+      
 
     ]
   },

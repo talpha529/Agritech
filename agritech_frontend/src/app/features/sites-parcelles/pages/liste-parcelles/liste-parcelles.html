@@ -1,0 +1,168 @@
+
+<div class="page-parcelles">
+
+  <div class="entete-page">
+    <div>
+      <h1>Parcelles agricoles</h1>
+      <p>Consultez et gérez les parcelles des sites agricoles.</p>
+    </div>
+
+    <a routerLink="/sites-parcelles/parcelles/ajouter"
+       class="bouton-ajouter">
+      <span>+</span> Ajouter une parcelle
+    </a>
+  </div>
+
+  <!-- Indicateurs -->
+  <div class="grille-statistiques">
+
+    <div class="carte-statistique">
+      <div class="icone-statistique">▦</div>
+      <div>
+        <p>Parcelles enregistrées</p>
+        <h2>{{ parcelles.length }}</h2>
+      </div>
+    </div>
+
+    <div class="carte-statistique">
+      <div class="icone-statistique actif">✓</div>
+      <div>
+        <p>Parcelles actives</p>
+        <h2>{{ nombreParcellesActives }}</h2>
+      </div>
+    </div>
+
+    <div class="carte-statistique">
+      <div class="icone-statistique inactif">○</div>
+      <div>
+        <p>Parcelles inactives</p>
+        <h2>{{ nombreParcellesInactives }}</h2>
+      </div>
+    </div>
+
+    <div class="carte-statistique">
+      <div class="icone-statistique superficie">⌖</div>
+      <div>
+        <p>Superficie totale active</p>
+        <h2>{{ superficieTotale | number:'1.2-2' }} ha</h2>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Recherche et filtres -->
+  <div class="zone-filtres">
+
+    <div class="champ-recherche">
+      <span>⌕</span>
+      <input
+        type="text"
+        [(ngModel)]="recherche"
+        placeholder="Rechercher une parcelle ou un site..."
+      />
+    </div>
+
+    <select [(ngModel)]="siteFiltre">
+      <option value="">Tous les sites</option>
+      <option *ngFor="let site of sites" [value]="site.idSite">
+        {{ site.nom }}
+      </option>
+    </select>
+
+    <select [(ngModel)]="statutFiltre">
+      <option value="">Tous les statuts</option>
+      <option value="ACTIVE">Actives</option>
+      <option value="INACTIVE">Inactives</option>
+    </select>
+
+    <button class="bouton-reinitialiser" (click)="reinitialiserFiltres()">
+      Réinitialiser
+    </button>
+
+  </div>
+
+  <!-- Tableau -->
+  <div class="carte-tableau">
+
+    <div *ngIf="chargement" class="message-information">
+      Chargement des parcelles...
+    </div>
+
+    <div *ngIf="erreur" class="message-erreur">
+      {{ erreur }}
+    </div>
+
+    <div class="table-responsive" *ngIf="!chargement && !erreur">
+
+      <table>
+        <thead>
+          <tr>
+            <th>Nom de la parcelle</th>
+            <th>Site agricole</th>
+            <th>Superficie</th>
+            <th>Statut</th>
+            <th>Date de création</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let parcelle of parcellesFiltrees">
+
+            <td>
+              <div class="nom-parcelle">
+                <span class="icone-parcelle">▧</span>
+                <strong>{{ parcelle.nom }}</strong>
+              </div>
+            </td>
+
+            <td>{{ parcelle.nomSite || 'Non renseigné' }}</td>
+
+            <td>
+              {{ parcelle.superficie ?? 0 | number:'1.2-2' }} ha
+            </td>
+
+            <td>
+              <span
+                class="badge-statut"
+                [class.badge-actif]="parcelle.statut === 'ACTIVE'"
+                [class.badge-inactif]="parcelle.statut === 'INACTIVE'"
+              >
+                {{ parcelle.statut === 'ACTIVE' ? 'ACTIVE' : 'INACTIVE' }}
+              </span>
+            </td>
+
+            <td>
+              {{ parcelle.dateCreation ? (parcelle.dateCreation | date:'dd/MM/yyyy') : '—' }}
+            </td>
+
+            <td>
+               <a
+               class="action-modifier"
+               [routerLink]="[
+                 '/sites-parcelles/parcelles',
+                 parcelle.idParcelle,
+                 'modifier'
+               ]"
+             >
+               Modifier
+             </a>
+            </td>
+
+          </tr>
+
+          <tr *ngIf="parcellesFiltrees.length === 0">
+            <td colspan="6" class="aucun-resultat">
+              Aucune parcelle ne correspond à votre recherche.
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,189 @@
+
+<div class="page-modification-parcelle">
+
+  <div class="entete-page">
+    <div>
+      <h1>Modifier une parcelle agricole</h1>
+      <p>Modifiez les informations et la délimitation de la parcelle.</p>
+    </div>
+
+    <a routerLink="/sites-parcelles/parcelles" class="bouton-retour">
+      ← Retour aux parcelles
+    </a>
+  </div>
+
+  <div *ngIf="chargementInitial" class="chargement">
+    Chargement des informations de la parcelle...
+  </div>
+
+  <form
+    *ngIf="!chargementInitial && parcelle.nom"
+    #formulaire="ngForm"
+    (ngSubmit)="enregistrerModifications()"
+  >
+
+    <section class="carte-formulaire">
+
+      <div class="titre-section">
+        <h2>Informations générales</h2>
+        <p>Caractéristiques de la parcelle agricole.</p>
+      </div>
+
+      <div class="grille-formulaire">
+
+        <div class="champ">
+          <label for="nom">Nom de la parcelle <span>*</span></label>
+
+          <input
+            id="nom"
+            type="text"
+            name="nom"
+            [(ngModel)]="parcelle.nom"
+            required
+          />
+        </div>
+
+        <div class="champ">
+          <label for="idSite">Site agricole <span>*</span></label>
+
+          <select
+            id="idSite"
+            name="idSite"
+            [(ngModel)]="parcelle.idSite"
+            required
+            [disabled]="chargementSites"
+          >
+            <option *ngFor="let site of sites" [ngValue]="site.idSite">
+              {{ site.nom }} ({{ site.code }})
+            </option>
+          </select>
+        </div>
+
+        <div class="champ champ-complet">
+          <label for="description">Description</label>
+
+          <textarea
+            id="description"
+            name="description"
+            [(ngModel)]="parcelle.description"
+            rows="4"
+          ></textarea>
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="carte-formulaire">
+
+      <div class="titre-section">
+        <h2>Délimitation géographique</h2>
+        <p>
+          Modifiez les coordonnées des sommets du contour de la parcelle.
+        </p>
+      </div>
+
+      <div class="structure-geojson">
+
+        <div class="etiquette-geojson">
+          STRUCTURE GEOJSON
+        </div>
+
+        <div class="ligne-code">
+          {{ '{' }}
+        </div>
+
+        <div class="ligne-code">
+          <span class="cle">"type"</span>: <span class="valeur">"Polygon"</span>,
+        </div>
+
+        <div class="ligne-code">
+          <span class="cle">"coordinates"</span>: [[
+        </div>
+
+        <div class="champ-coordonnees">
+
+          <label for="coordonneesContour">
+            Coordonnées du contour <span>*</span>
+          </label>
+
+          <textarea
+            id="coordonneesContour"
+            name="coordonneesContour"
+            [(ngModel)]="coordonneesContour"
+            rows="9"
+            required
+            spellcheck="false"
+          ></textarea>
+
+        </div>
+
+        <div class="ligne-code">]]</div>
+        <div class="ligne-code">{{ '}' }}</div>
+
+      </div>
+
+      <p class="information">
+        Ordre des coordonnées : longitude, latitude.
+        Le premier point doit être répété à la fin pour fermer le contour.
+        La superficie sera recalculée automatiquement par PostGIS.
+      </p>
+
+    </section>
+
+    <section class="carte-formulaire">
+
+      <div class="titre-section">
+        <h2>Statut de la parcelle</h2>
+        <p>État actuel de la parcelle agricole.</p>
+      </div>
+
+      <div class="champ">
+        <label for="statut">Statut</label>
+
+        <select
+          id="statut"
+          name="statut"
+          [(ngModel)]="parcelle.statut"
+        >
+          <option value="ACTIVE">Active</option>
+          <option value="INACTIVE">Inactive</option>
+        </select>
+      </div>
+
+    </section>
+
+    <div *ngIf="erreur" class="message-erreur">
+      {{ erreur }}
+    </div>
+
+    <div class="actions-formulaire">
+
+      <a routerLink="/sites-parcelles/parcelles" class="bouton-annuler">
+        Annuler
+      </a>
+
+      <button
+        type="submit"
+        class="bouton-enregistrer"
+        [disabled]="chargement || chargementSites || formulaire.invalid"
+      >
+        {{
+          chargement
+            ? 'Enregistrement...'
+            : 'Enregistrer les modifications'
+        }}
+      </button>
+
+    </div>
+
+  </form>
+
+  <div
+    *ngIf="!chargementInitial && erreur && !parcelle.nom"
+    class="message-erreur"
+  >
+    {{ erreur }}
+  </div>
+
+</div>

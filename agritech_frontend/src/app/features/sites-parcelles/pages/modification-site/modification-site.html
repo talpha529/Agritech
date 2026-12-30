@@ -1,0 +1,159 @@
+
+<div class="page-modification-site">
+
+  <div class="entete-page">
+    <div>
+      <h1>Modifier un site agricole</h1>
+      <p>Modifiez les informations et la localisation du site.</p>
+    </div>
+
+    <a routerLink="/sites-parcelles/sites" class="bouton-retour">
+      ← Retour aux sites
+    </a>
+  </div>
+
+  <div *ngIf="chargementInitial" class="chargement">
+    Chargement des informations du site...
+  </div>
+
+  <form
+    *ngIf="!chargementInitial && site.nom"
+    #formulaire="ngForm"
+    (ngSubmit)="enregistrerModifications()"
+  >
+
+    <section class="carte-formulaire">
+
+      <div class="titre-section">
+        <h2>Informations générales</h2>
+        <p>Informations d'identification du site agricole.</p>
+      </div>
+
+      <div class="grille-formulaire">
+
+        <div class="champ">
+          <label for="nom">Nom du site <span>*</span></label>
+          <input
+            id="nom"
+            type="text"
+            name="nom"
+            [(ngModel)]="site.nom"
+            required
+          />
+        </div>
+
+        <div class="champ">
+          <label for="code">Code du site <span>*</span></label>
+          <input
+            id="code"
+            type="text"
+            name="code"
+            [(ngModel)]="site.code"
+            required
+          />
+        </div>
+
+        <div class="champ champ-complet">
+          <label for="description">Description</label>
+          <textarea
+            id="description"
+            name="description"
+            [(ngModel)]="site.description"
+            rows="4"
+          ></textarea>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="carte-formulaire">
+
+      <div class="titre-section">
+        <h2>Localisation géographique</h2>
+        <p>Coordonnées géographiques du site.</p>
+      </div>
+
+      <div class="grille-formulaire">
+
+        <div class="champ">
+          <label for="latitude">Latitude <span>*</span></label>
+          <input
+            id="latitude"
+            type="number"
+            name="latitude"
+            [(ngModel)]="site.latitude"
+            min="-90"
+            max="90"
+            step="any"
+            required
+          />
+        </div>
+
+        <div class="champ">
+          <label for="longitude">Longitude <span>*</span></label>
+          <input
+            id="longitude"
+            type="number"
+            name="longitude"
+            [(ngModel)]="site.longitude"
+            min="-180"
+            max="180"
+            step="any"
+            required
+          />
+        </div>
+
+      </div>
+
+      <p class="information">
+        Vérifiez les coordonnées avant de sauvegarder les modifications.
+      </p>
+
+    </section>
+
+    <section class="carte-formulaire">
+      <div class="titre-section">
+        <h2>Statut du site</h2>
+        <p>État actuel du site agricole.</p>
+      </div>
+
+      <div class="champ">
+        <label for="statut">Statut</label>
+        <select
+          id="statut"
+          name="statut"
+          [(ngModel)]="site.statut"
+        >
+          <option value="ACTIF">Actif</option>
+          <option value="INACTIF">Inactif</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="message-erreur" *ngIf="erreur">
+      {{ erreur }}
+    </div>
+
+    <div class="actions-formulaire">
+
+      <a routerLink="/sites-parcelles/sites" class="bouton-annuler">
+        Annuler
+      </a>
+
+      <button
+        type="submit"
+        class="bouton-enregistrer"
+        [disabled]="chargement || formulaire.invalid"
+      >
+        {{ chargement ? 'Enregistrement...' : 'Enregistrer les modifications' }}
+      </button>
+
+    </div>
+
+  </form>
+
+  <div class="message-erreur" *ngIf="!chargementInitial && erreur && !site.nom">
+    {{ erreur }}
+  </div>
+
+</div>

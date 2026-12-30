@@ -1,0 +1,230 @@
+
+.page-ajout-parcelle {
+  padding: 30px 42px;
+  background: #f5f7f2;
+  min-height: 100%;
+}
+
+.entete-page {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.entete-page h1 {
+  color: #103f2d;
+  font-size: 30px;
+  margin: 0 0 8px;
+}
+
+.entete-page p,
+.titre-section p {
+  color: #7d8982;
+  margin: 0;
+}
+
+.bouton-retour,
+.bouton-annuler {
+  text-decoration: none;
+  color: #176b45;
+  border: 1px solid #dce6df;
+  background: white;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.carte-formulaire {
+  background: white;
+  padding: 28px;
+  border: 1px solid #e8ede8;
+  border-radius: 12px;
+  margin-bottom: 22px;
+}
+
+.titre-section {
+  margin-bottom: 25px;
+}
+
+.titre-section h2 {
+  color: #103f2d;
+  font-size: 19px;
+  margin: 0 0 8px;
+}
+
+.grille-formulaire {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.champ-complet {
+  grid-column: 1 / -1;
+}
+
+.champ label {
+  color: #34463c;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.champ label span {
+  color: #d64b4b;
+}
+
+.champ input,
+.champ textarea,
+.champ select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #dce4de;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  font-family: inherit;
+  background: white;
+}
+
+.champ input:focus,
+.champ textarea:focus,
+.champ select:focus {
+  border-color: #176b45;
+  box-shadow: 0 0 0 3px rgba(23, 107, 69, 0.08);
+}
+
+.champ textarea {
+  resize: vertical;
+  font-family: monospace;
+}
+
+.information {
+  margin-top: 18px;
+  color: #77857c;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.actions-formulaire {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 25px;
+}
+
+.bouton-enregistrer {
+  background: #176b45;
+  color: white;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bouton-enregistrer:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.message-erreur {
+  color: #b42318;
+  background: #fff0ee;
+  padding: 13px;
+  border-radius: 8px;
+  margin-top: 15px;
+}
+
+@media (max-width: 768px) {
+  .page-ajout-parcelle {
+    padding: 20px;
+  }
+
+  .entete-page {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .grille-formulaire {
+    grid-template-columns: 1fr;
+  }
+
+  .champ-complet {
+    grid-column: auto;
+  }
+}
+.structure-geojson {
+     background: #f5f7f2;
+     border: 1px solid #dce6df;
+     border-radius: 10px;
+     padding: 20px;
+     color: #34463c;
+     font-family: monospace;
+     font-size: 14px;
+     line-height: 1.8;
+   }
+   
+   .etiquette-geojson {
+     color: #176b45;
+     font-family: Arial, sans-serif;
+     font-size: 11px;
+     font-weight: 700;
+     letter-spacing: 1px;
+     margin-bottom: 15px;
+   }
+   
+   .ligne-code {
+     padding-left: 12px;
+   }
+   
+   .cle {
+     color: #176b45;
+   }
+   
+   .valeur {
+     color: #b46b25;
+   }
+   
+   .champ-coordonnees {
+     margin: 10px 0;
+   }
+   
+   .champ-coordonnees label {
+     display: block;
+     margin-bottom: 8px;
+     font-family: Arial, sans-serif;
+     font-weight: 600;
+     color: #34463c;
+   }
+   
+   .champ-coordonnees label span {
+     color: #d64b4b;
+   }
+   
+   .champ-coordonnees textarea {
+     width: 100%;
+     box-sizing: border-box;
+     padding: 14px;
+     border: 1px solid #cbdacf;
+     border-radius: 8px;
+     background: white;
+     color: #176b45;
+     font-family: monospace;
+     font-size: 14px;
+     line-height: 1.8;
+     resize: vertical;
+     outline: none;
+   }
+   
+   .champ-coordonnees textarea:focus {
+     border-color: #176b45;
+     box-shadow: 0 0 0 3px rgba(23, 107, 69, 0.08);
+   }
