@@ -1,0 +1,453 @@
+
+<div class="page-detail-site">
+
+  <!-- Chargement -->
+  @if (chargement) {
+    <div class="etat-chargement">
+      <div class="indicateur-chargement"></div>
+      <p>Chargement des informations du site...</p>
+    </div>
+  }
+
+  <!-- Erreur -->
+  @else if (erreur) {
+    <div class="message-erreur">
+      <span class="icone-erreur">!</span>
+      <div>
+        <h3>Une erreur est survenue</h3>
+        <p>{{ erreur }}</p>
+
+        <a routerLink="/sites-parcelles/sites" class="bouton-retour">
+          Retour aux sites
+        </a>
+      </div>
+    </div>
+  }
+
+  <!-- Contenu du site -->
+  @else if (site) {
+
+    <!-- En-tête -->
+    <header class="entete-page">
+
+      <div class="navigation-page">
+        <a routerLink="/sites-parcelles/sites" class="lien-retour">
+          <span>←</span> Retour aux sites
+        </a>
+
+        <span class="separateur">/</span>
+        <span class="page-actuelle">Consultation du site</span>
+      </div>
+
+      <div class="titre-actions">
+
+        <div class="titre-principal">
+          <span class="surtitre">GESTION DES SITES AGRICOLES</span>
+
+          <h1>{{ site.nom }}</h1>
+
+          <p>
+            Consultation des informations générales et des parcelles
+            rattachées à ce site.
+          </p>
+        </div>
+
+        <div class="actions-entete">
+
+          <span
+            class="badge-statut"
+            [class.statut-actif]="site.statut === 'ACTIF'"
+            [class.statut-inactif]="site.statut === 'INACTIF'"
+          >
+            <span class="point-statut"></span>
+            {{ site.statut === 'ACTIF' ? 'Site actif' : 'Site inactif' }}
+          </span>
+
+          <a
+            [routerLink]="['/sites-parcelles/sites', site.idSite, 'modifier']"
+            class="bouton-modifier"
+          >
+            ✎ Modifier le site
+          </a>
+
+        </div>
+
+      </div>
+
+    </header>
+
+    <!-- Statistiques -->
+    <section class="statistiques-site">
+
+      <article class="carte-statistique">
+        <div class="icone-statistique icone-sites">⌖</div>
+
+        <div>
+          <span class="libelle-statistique">Code du site</span>
+          <strong>{{ site.code }}</strong>
+          <small>Identifiant du site agricole</small>
+        </div>
+      </article>
+
+      <article class="carte-statistique">
+        <div class="icone-statistique icone-parcelles">▦</div>
+
+        <div>
+          <span class="libelle-statistique">Nombre de parcelles</span>
+          <strong>{{ parcelles.length }}</strong>
+          <small>Parcelles rattachées au site</small>
+        </div>
+      </article>
+
+      <article class="carte-statistique">
+        <div class="icone-statistique icone-actives">✓</div>
+
+        <div>
+          <span class="libelle-statistique">Parcelles actives</span>
+          <strong>{{ nombreParcellesActives }}</strong>
+          <small>Parcelles opérationnelles</small>
+        </div>
+      </article>
+
+      <article class="carte-statistique">
+        <div class="icone-statistique icone-superficie">▧</div>
+
+        <div>
+          <span class="libelle-statistique">Superficie totale</span>
+          <strong>{{ superficieTotale | number:'1.2-2' }} ha</strong>
+          <small>Surface cumulée des parcelles</small>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Informations générales -->
+    <section class="section-informations">
+
+      <div class="titre-section">
+        <div>
+          <span class="surtitre">IDENTIFICATION</span>
+          <h2>Informations générales</h2>
+        </div>
+      </div>
+
+      <div class="grille-informations">
+
+        <div class="information-item">
+          <span class="libelle-information">Nom du site</span>
+          <strong>{{ site.nom }}</strong>
+        </div>
+
+        <div class="information-item">
+          <span class="libelle-information">Code du site</span>
+          <strong>{{ site.code }}</strong>
+        </div>
+
+        <div class="information-item">
+          <span class="libelle-information">Latitude</span>
+          <strong>{{ site.latitude }}</strong>
+        </div>
+
+        <div class="information-item">
+          <span class="libelle-information">Longitude</span>
+          <strong>{{ site.longitude }}</strong>
+        </div>
+
+        <div class="information-item">
+          <span class="libelle-information">Date de création</span>
+          <strong>
+            {{ site.dateCreation
+              ? (site.dateCreation | date:'dd/MM/yyyy')
+              : 'Non renseignée' }}
+          </strong>
+        </div>
+
+        <div class="information-item">
+          <span class="libelle-information">Statut</span>
+          <strong>
+            {{ site.statut === 'ACTIF' ? 'Actif' : 'Inactif' }}
+          </strong>
+        </div>
+
+        <div class="information-item information-description">
+          <span class="libelle-information">Description</span>
+          <p>
+            {{ site.description || 'Aucune description disponible pour ce site.' }}
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Cartographie SIG -->
+    <section class="section-cartographie">
+
+      <div class="titre-section titre-cartographie">
+
+        <div>
+          <span class="surtitre">SYSTÈME D'INFORMATION GÉOGRAPHIQUE</span>
+          <h2>Cartographie du site</h2>
+
+          <p>
+            Exploration géographique du site et de ses parcelles agricoles.
+          </p>
+        </div>
+
+        <span class="badge-parcelles">
+          {{ parcelles.length }} parcelle(s)
+        </span>
+
+      </div>
+
+      <!-- Conteneur cartographique -->
+      <div class="conteneur-carte">
+
+        <!-- Barre d'outils SIG -->
+        <div class="barre-outils-sig">
+
+          <button
+            type="button"
+            class="outil-carte"
+            title="Recentrer sur le site"
+            (click)="recentrerCarte()"
+          >
+            <span>⌖</span>
+            <span>Vue globale</span>
+          </button>
+
+          <button
+            type="button"
+            class="outil-carte"
+            [class.outil-actif]="afficherLimiteSite"
+            title="Afficher ou masquer la limite du site"
+            (click)="basculerLimiteSite()"
+          >
+            <span>▱</span>
+            <span>Limite du site</span>
+          </button>
+
+          <button
+            type="button"
+            class="outil-carte"
+            [class.outil-actif]="afficherParcelles"
+            title="Afficher ou masquer les parcelles"
+            (click)="basculerParcelles()"
+          >
+            <span>▦</span>
+            <span>Parcelles</span>
+          </button>
+
+          <button
+            type="button"
+            class="outil-carte bouton-plein-ecran"
+            title="Afficher la carte en plein écran"
+            (click)="basculerPleinEcran()"
+          >
+            <span>⛶</span>
+            <span>Plein écran</span>
+          </button>
+
+        </div>
+
+        <!-- Carte Leaflet -->
+        <div id="carte-site"></div>
+
+        <!-- Légende -->
+        <div class="legende-carte">
+
+          <strong>Légende cartographique</strong>
+
+          <div class="element-legende">
+            <span class="symbole-legende contour-site"></span>
+            <span>Limite du site</span>
+          </div>
+
+          <div class="element-legende">
+            <span class="symbole-legende contour-parcelle"></span>
+            <span>Parcelles agricoles</span>
+          </div>
+
+          <div class="element-legende">
+            <span class="symbole-legende parcelle-selectionnee"></span>
+            <span>Parcelle sélectionnée</span>
+          </div>
+
+        </div>
+
+        <!-- Panneau de la parcelle sélectionnée -->
+        @if (parcelleSelectionnee) {
+
+          <div class="panneau-parcelle-selectionnee">
+
+            <button
+              type="button"
+              class="fermer-panneau"
+              title="Fermer le panneau"
+              (click)="parcelleSelectionnee = null"
+            >
+              ×
+            </button>
+
+            <span class="surtitre">PARCELLE SÉLECTIONNÉE</span>
+
+            <h3>{{ parcelleSelectionnee.nom }}</h3>
+
+            <div class="detail-selection">
+              <span>Superficie</span>
+
+              <strong>
+                {{ parcelleSelectionnee.superficie ?? 0 | number:'1.2-2' }} ha
+              </strong>
+            </div>
+
+            <div class="detail-selection">
+              <span>Statut</span>
+
+              <strong>
+                {{ parcelleSelectionnee.statut ?? 'Non renseigné' }}
+              </strong>
+            </div>
+
+            <a
+              [routerLink]="[
+                '/sites-parcelles/parcelles',
+                parcelleSelectionnee.idParcelle,
+                'consulter'
+              ]"
+              class="lien-detail-parcelle"
+            >
+              Consulter la parcelle →
+            </a>
+
+          </div>
+
+        }
+
+      </div>
+
+      <div class="note-cartographie">
+        <span>ⓘ</span>
+
+        <p>
+          Sélectionnez une parcelle sur la carte pour afficher ses informations.
+          Utilisez les outils cartographiques pour personnaliser la visualisation.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- Liste des parcelles -->
+    <section class="section-parcelles">
+
+      <div class="titre-section titre-liste-parcelles">
+
+        <div>
+          <span class="surtitre">ORGANISATION AGRICOLE</span>
+          <h2>Parcelles du site</h2>
+
+          <p>
+            Liste des parcelles associées à {{ site.nom }}.
+          </p>
+        </div>
+
+        <a
+          routerLink="/sites-parcelles/parcelles"
+          class="lien-toutes-parcelles"
+        >
+          Voir toutes les parcelles →
+        </a>
+
+      </div>
+
+      @if (parcelles.length > 0) {
+
+        <div class="tableau-responsive">
+
+          <table class="tableau-parcelles">
+
+            <thead>
+              <tr>
+                <th>Nom de la parcelle</th>
+                <th>Superficie</th>
+                <th>Statut</th>
+                <th>Date de création</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              @for (parcelle of parcelles; track parcelle.idParcelle) {
+
+                <tr>
+
+                  <td>
+                    <div class="identite-parcelle">
+                      <span class="icone-parcelle">▦</span>
+                      <strong>{{ parcelle.nom }}</strong>
+                    </div>
+                  </td>
+
+                  <td>
+                    {{ parcelle.superficie ?? 0 | number:'1.2-2' }} ha
+                  </td>
+
+                  <td>
+                    <span
+                      class="badge-parcelle"
+                      [class.parcelle-active]="parcelle.statut === 'ACTIVE'"
+                      [class.parcelle-inactive]="parcelle.statut === 'INACTIVE'"
+                    >
+                      {{ parcelle.statut === 'ACTIVE' ? 'Active' : 'Inactive' }}
+                    </span>
+                  </td>
+
+                  <td>
+                    {{ parcelle.dateCreation
+                      ? (parcelle.dateCreation | date:'dd/MM/yyyy')
+                      : 'Non renseignée' }}
+                  </td>
+
+                  <td>
+                    <a
+                      [routerLink]="[
+                        '/sites-parcelles/parcelles',
+                        parcelle.idParcelle,
+                        'consulter'
+                      ]"
+                      class="action-consulter"
+                    >
+                      Consulter
+                    </a>
+                  </td>
+
+                </tr>
+
+              }
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      } @else {
+
+        <div class="aucune-parcelle">
+          <span class="icone-vide">▦</span>
+
+          <h3>Aucune parcelle enregistrée</h3>
+
+          <p>
+            Ce site ne possède actuellement aucune parcelle associée.
+          </p>
+        </div>
+
+      }
+
+    </section>
+
+  }
+
+</div>

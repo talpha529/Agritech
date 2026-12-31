@@ -46,4 +46,11 @@ export class SiteService {
       informations
     );
   }
+  // Désactiver un site
+desactiverSite(id: number): Observable<void> {
+  return this.http.patch<void>(
+    `${this.apiUrl}/${id}/desactivation`,
+    null
+  );
+}
 }

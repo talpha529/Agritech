@@ -91,6 +91,9 @@
     <div *ngIf="erreur" class="message-erreur">
       {{ erreur }}
     </div>
+    <div *ngIf="messageSucces" class="message-succes">
+     {{ messageSucces }}
+   </div>
 
     <div class="table-responsive" *ngIf="!chargement && !erreur">
 
@@ -138,17 +141,47 @@
             </td>
 
             <td>
-               <a
-               class="action-modifier"
-               [routerLink]="[
-                 '/sites-parcelles/parcelles',
-                 parcelle.idParcelle,
-                 'modifier'
-               ]"
-             >
-               Modifier
-             </a>
-            </td>
+               <td>
+                    <div class="actions-parcelle">
+                  
+                      <a
+                        class="action-consulter"
+                        [routerLink]="[
+                          '/sites-parcelles/parcelles',
+                          parcelle.idParcelle,
+                          'consulter'
+                        ]"
+                      >
+                        Consulter
+                      </a>
+                  
+                      <a
+                        class="action-modifier"
+                        [routerLink]="[
+                          '/sites-parcelles/parcelles',
+                          parcelle.idParcelle,
+                          'modifier'
+                        ]"
+                      >
+                        Modifier
+                      </a>
+                  
+                      <button
+                        *ngIf="parcelle.statut === 'ACTIVE'"
+                        type="button"
+                        class="action-desactiver"
+                        [disabled]="desactivationEnCours === parcelle.idParcelle"
+                        (click)="desactiverParcelle(parcelle)"
+                      >
+                        {{
+                          desactivationEnCours === parcelle.idParcelle
+                            ? 'Désactivation...'
+                            : 'Désactiver'
+                        }}
+                      </button>
+                  
+                    </div>
+                  </td>
 
           </tr>
 

@@ -1,0 +1,158 @@
+<div class="page-detail-parcelle">
+
+     <!-- En-tête -->
+     <div class="entete-page">
+   
+       <div>
+         <a
+           routerLink="/sites-parcelles/parcelles"
+           class="lien-retour"
+         >
+           ← Retour aux parcelles
+         </a>
+   
+         <h1>Détails de la parcelle</h1>
+         <p>Informations générales et localisation géographique.</p>
+       </div>
+   
+       <a
+         *ngIf="parcelle"
+         class="bouton-modifier"
+         [routerLink]="[
+           '/sites-parcelles/parcelles',
+           parcelle.idParcelle,
+           'modifier'
+         ]"
+       >
+         Modifier la parcelle
+       </a>
+   
+     </div>
+   
+     <!-- Chargement -->
+     <div *ngIf="chargement" class="message-information">
+       Chargement des informations de la parcelle...
+     </div>
+   
+     <!-- Erreur -->
+     <div *ngIf="erreur" class="message-erreur">
+       {{ erreur }}
+     </div>
+   
+     <!-- Informations -->
+     <div *ngIf="parcelle && !chargement" class="contenu-detail">
+   
+       <div class="carte-informations">
+   
+         <div class="titre-carte">
+           <div>
+             <h2>{{ parcelle.nom }}</h2>
+             <p>Informations de la parcelle agricole</p>
+           </div>
+   
+           <span
+             class="badge-statut"
+             [class.badge-actif]="parcelle.statut === 'ACTIVE'"
+             [class.badge-inactif]="parcelle.statut === 'INACTIVE'"
+           >
+             {{ parcelle.statut }}
+           </span>
+         </div>
+   
+         <div class="grille-informations">
+   
+           <div class="information">
+             <span>Identifiant</span>
+             <strong>{{ parcelle.idParcelle }}</strong>
+           </div>
+   
+           <div class="information">
+             <span>Site agricole</span>
+             <strong>{{ parcelle.nomSite || 'Non renseigné' }}</strong>
+           </div>
+   
+           <div class="information">
+             <span>Superficie</span>
+             <strong>
+               {{ parcelle.superficie ?? 0 | number:'1.2-2' }} ha
+             </strong>
+           </div>
+   
+           <div class="information">
+             <span>Date de création</span>
+             <strong>
+               {{
+                 parcelle.dateCreation
+                   ? (parcelle.dateCreation | date:'dd/MM/yyyy')
+                   : 'Non renseignée'
+               }}
+             </strong>
+           </div>
+   
+         </div>
+   
+         <div class="description">
+           <h3>Description</h3>
+   
+           <p>
+             {{ parcelle.description || 'Aucune description disponible.' }}
+           </p>
+         </div>
+   
+       </div>
+   
+       <!-- Cartographie -->
+
+<div class="carte-cartographie">
+
+  <div class="titre-cartographie">
+    <div class="titre-cartographie-texte">
+      <div class="icone-cartographie">⌖</div>
+
+      <div>
+        <h2>Localisation géographique</h2>
+        <p>
+          Visualisation des limites et de l'environnement de la parcelle.
+        </p>
+      </div>
+    </div>
+
+    <span class="indicateur-carte">
+      <span class="point-indicateur"></span>
+      Géométrie enregistrée
+    </span>
+  </div>
+
+  <div class="conteneur-carte">
+
+    <div id="carte-parcelle"></div>
+
+    <div class="etiquette-carte">
+      <span class="icone-etiquette">⌖</span>
+      <div>
+        <strong>{{ parcelle.nom }}</strong>
+        <small>{{ parcelle.nomSite || 'Site agricole' }}</small>
+      </div>
+    </div>
+
+    <div class="legende-carte">
+      <span class="symbole-parcelle"></span>
+      <span>Limites de la parcelle</span>
+    </div>
+
+  </div>
+
+  <div class="pied-carte">
+    <span>
+      <span class="point-vert"></span>
+      Délimitation issue des coordonnées GeoJSON
+    </span>
+
+    <span>Cartographie interactive · Leaflet</span>
+  </div>
+
+</div>
+   
+     </div>
+   
+   </div>

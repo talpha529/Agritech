@@ -17,7 +17,7 @@
   </div>
 
   <form
-    *ngIf="!chargementInitial && parcelle.nom"
+    *ngIf="!chargementInitial && parcelleChargee"
     #formulaire="ngForm"
     (ngSubmit)="enregistrerModifications()"
   >
@@ -180,7 +180,7 @@
   </form>
 
   <div
-    *ngIf="!chargementInitial && erreur && !parcelle.nom"
+    *ngIf="!chargementInitial && erreur && !parcelleChargee"
     class="message-erreur"
   >
     {{ erreur }}

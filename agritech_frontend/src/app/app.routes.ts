@@ -19,6 +19,8 @@ import { ModificationSite } from './features/sites-parcelles/pages/modification-
 import { ListeParcelles } from './features/sites-parcelles/pages/liste-parcelles/liste-parcelles';
 import { AjoutParcelle } from './features/sites-parcelles/pages/ajout-parcelle/ajout-parcelle';
 import { ModificationParcelle } from './features/sites-parcelles/pages/modification-parcelle/modification-parcelle';
+import { DetailSite } from './features/sites-parcelles/pages/detail-site/detail-site';
+
 export const routes: Routes = [
 
   // Routes publiques : toujours avant l'administration
@@ -79,6 +81,10 @@ export const routes: Routes = [
         component: AjoutSite
       },
       {
+        path: 'sites-parcelles/sites/:id/consulter',
+        component: DetailSite
+      },
+      {
         path: 'sites-parcelles/sites/:id/modifier',
         component: ModificationSite
       },
@@ -93,7 +99,14 @@ export const routes: Routes = [
       {
         path: 'sites-parcelles/parcelles/:id/modifier',
         component: ModificationParcelle
-      }
+      },
+      {
+        path: 'sites-parcelles/parcelles/:id/consulter',
+        loadComponent: () =>
+          import('./features/sites-parcelles/pages/detail-parcelle/detail-parcelle')
+            .then(m => m.DetailParcelle)
+      },
+      
       
 
     ]

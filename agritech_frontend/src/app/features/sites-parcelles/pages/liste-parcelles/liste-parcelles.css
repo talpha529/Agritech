@@ -268,3 +268,65 @@ td {
     flex-direction: column;
   }
 }
+/* Messages de notification */
+.message-succes {
+  padding: 15px 20px;
+  margin: 15px;
+  border-radius: 8px;
+  background: #e0f1e7;
+  color: #176b45;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Actions sur les parcelles */
+.actions-parcelle {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.action-modifier {
+  color: #176b45;
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.action-desactiver {
+  padding: 8px 12px;
+  border: 1px solid #f0c5c1;
+  border-radius: 7px;
+  background: #fff4f2;
+  color: #b42318;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.action-desactiver:hover:not(:disabled) {
+  background: #fee4e2;
+}
+
+.action-desactiver:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.action-consulter {
+     color: #2563a6;
+     text-decoration: none;
+     font-weight: 600;
+     white-space: nowrap;
+   }
+   
+   .action-consulter:hover {
+     text-decoration: underline;
+   }
+   
+   .actions-parcelle {
+     display: flex;
+     align-items: center;
+     gap: 15px;
+   }

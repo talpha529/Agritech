@@ -59,4 +59,13 @@ public class SiteController {
             siteService.modifierSite(id, dto)
         );
     }
+    // Désactiver un site
+    @PatchMapping("/{id}/desactivation")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PreAuthorize("hasRole('ADMINISTRATEUR')")
+    public void desactiverSite(
+            @PathVariable Long id) {
+
+        siteService.desactiverSite(id);
+    }
 }

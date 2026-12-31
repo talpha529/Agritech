@@ -105,4 +105,17 @@ public class SiteService {
 
         return SiteMapper.versDTO(siteModifie);
     }
+    // Désactiver un site
+public void desactiverSite(Long id) {
+
+    Site site = siteRepository.findById(id)
+        .orElseThrow(() -> new ResponseStatusException(
+            HttpStatus.NOT_FOUND,
+            "Site introuvable."
+        ));
+
+    site.setStatut(Site.TypeStatut.INACTIF);
+
+    siteRepository.save(site);
+}
 }

@@ -1,5 +1,5 @@
 
-import { Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -18,6 +18,7 @@ export class AjoutSite {
 
   private siteService = inject(SiteService);
   private router = inject(Router);
+  private cdr = inject(ChangeDetectorRef);
 
   site: SiteCreation = {
     nom: '',
@@ -61,6 +62,7 @@ export class AjoutSite {
     this.siteService.creerSite(informations).subscribe({
       next: () => {
         this.chargement = false;
+        this.cdr.markForCheck();
         this.router.navigate(['/sites-parcelles/sites']);
       },
       error: (erreur) => {
@@ -68,6 +70,7 @@ export class AjoutSite {
         this.erreur =
           erreur.error?.message ||
           "Une erreur est survenue lors de l'enregistrement du site.";
+        this.cdr.markForCheck();
       }
     });
   }

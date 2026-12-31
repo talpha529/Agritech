@@ -1,6 +1,7 @@
 
-import { Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
@@ -22,6 +23,7 @@ export class ModificationSite implements OnInit {
   private siteService = inject(SiteService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
+  private cdr = inject(ChangeDetectorRef);
 
   idSite!: number;
   chargement = false;
@@ -62,10 +64,22 @@ export class ModificationSite implements OnInit {
         };
 
         this.chargementInitial = false;
+        this.cdr.markForCheck();
       },
-      error: () => {
-        this.erreur = 'Impossible de récupérer les informations du site.';
+      error: (erreur: HttpErrorResponse) => {
+        if (erreur.status === 401) {
+          this.erreur = 'Votre session a expiré. Veuillez vous reconnecter.';
+        } else if (erreur.status === 403) {
+          this.erreur = "Vous n'êtes pas autorisé à accéder à ce site.";
+        } else if (erreur.status === 404) {
+          this.erreur = 'Site introuvable.';
+        } else if (erreur.status >= 500) {
+          this.erreur = 'Une erreur serveur est survenue. Veuillez réessayer ultérieurement.';
+        } else {
+          this.erreur = 'Impossible de récupérer les informations du site.';
+        }
         this.chargementInitial = false;
+        this.cdr.markForCheck();
       }
     });
   }
@@ -99,13 +113,15 @@ export class ModificationSite implements OnInit {
     this.siteService.modifierSite(this.idSite, informations).subscribe({
       next: () => {
         this.chargement = false;
+        this.cdr.markForCheck();
         this.router.navigate(['/sites-parcelles/sites']);
       },
-      error: (erreur) => {
+      error: (erreur: HttpErrorResponse) => {
         this.chargement = false;
         this.erreur =
           erreur.error?.message ||
           'Une erreur est survenue lors de la modification du site.';
+        this.cdr.markForCheck();
       }
     });
   }

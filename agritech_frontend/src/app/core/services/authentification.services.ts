@@ -148,7 +148,11 @@ export class AuthentificationService {
       return 0;
     }
 
-    return JSON.parse(utilisateur).idUtilisateur;
+    try {
+      return JSON.parse(utilisateur)?.idUtilisateur ?? 0;
+    } catch {
+      return 0;
+    }
   }
 
   estConnecte(): boolean {
@@ -166,7 +170,11 @@ export class AuthentificationService {
       return null;
     }
 
-    return JSON.parse(utilisateur).role;
+    try {
+      return JSON.parse(utilisateur)?.role ?? null;
+    } catch {
+      return null;
+    }
   }
 
   nettoyerSession(): void {

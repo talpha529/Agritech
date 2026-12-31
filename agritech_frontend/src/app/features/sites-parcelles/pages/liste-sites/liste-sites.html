@@ -1,162 +1,211 @@
-
 <div class="page-sites">
 
-  <div class="entete-page">
-    <div>
-      <h1>Sites agricoles</h1>
-      <p>Gérez les sites agricoles de la vallée du fleuve Sénégal.</p>
-    </div>
-
-    <a routerLink="/sites-parcelles/sites/ajouter"
-       class="bouton-ajouter">
-      <span>+</span>
-      Ajouter un site
-    </a>
-  </div>
-
-  <!-- Indicateurs -->
-  <div class="statistiques">
-
-    <div class="carte-statistique">
-      <div class="icone-statistique vert">⌖</div>
-      <div>
-        <span>Sites enregistrés</span>
-        <strong>{{ sites.length }}</strong>
-      </div>
-    </div>
-
-    <div class="carte-statistique">
-      <div class="icone-statistique vert-clair">✓</div>
-      <div>
-        <span>Sites actifs</span>
-        <strong>{{ nombreSitesActifs }}</strong>
-      </div>
-    </div>
-
-    <div class="carte-statistique">
-      <div class="icone-statistique gris">○</div>
-      <div>
-        <span>Sites inactifs</span>
-        <strong>{{ nombreSitesInactifs }}</strong>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- Recherche et filtres -->
-  <div class="zone-filtres">
-
-    <div class="champ-recherche">
-      <span>⌕</span>
-      <input
-        type="text"
-        [(ngModel)]="recherche"
-        placeholder="Rechercher un site par nom ou code..."
-      >
-    </div>
-
-    <select [(ngModel)]="statutFiltre">
-      <option value="TOUS">Tous les statuts</option>
-      <option value="ACTIF">Actif</option>
-      <option value="INACTIF">Inactif</option>
-    </select>
-
-  </div>
-
-  <!-- Chargement -->
-  @if (chargement) {
-    <div class="message-etat">
-      Chargement des sites...
-    </div>
-  }
-
-  <!-- Erreur -->
-  @if (!chargement && erreur) {
-    <div class="message-erreur">
-      {{ erreur }}
-      <button type="button" (click)="chargerSites()">
-        Réessayer
-      </button>
-    </div>
-  }
-
-  <!-- Tableau -->
-  @if (!chargement && !erreur) {
-
-    <div class="tableau-conteneur">
-
-      <table>
-
-        <thead>
-          <tr>
-            <th>Nom du site</th>
-            <th>Code</th>
-            <th>Localisation</th>
-            <th>Statut</th>
-            <th>Date de création</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-
-        <tbody>
-
-          @for (site of sitesFiltres; track site.idSite) {
-
-            <tr>
-
-              <td>
-                <div class="identite-site">
-                  <div class="icone-site">⌖</div>
-                  <strong>{{ site.nom }}</strong>
-                </div>
-              </td>
-
-              <td>{{ site.code }}</td>
-
-              <td>
-                {{ site.latitude | number:'1.4-4' }},
-                {{ site.longitude | number:'1.4-4' }}
-              </td>
-
-              <td>
-                <span
-                  class="badge-statut"
-                  [class.actif]="site.statut === 'ACTIF'"
-                  [class.inactif]="site.statut === 'INACTIF'">
-                  {{ site.statut }}
-                </span>
-              </td>
-
-              <td>
-                {{ site.dateCreation
-                  ? (site.dateCreation | date:'dd/MM/yyyy')
-                  : '—' }}
-              </td>
-
-              <td>
-               <a [routerLink]="['/sites-parcelles/sites', site.idSite, 'modifier']">
-                    Modifier
-                  </a>
-              </td>
-
-            </tr>
-
-          } @empty {
-
-            <tr>
-              <td colspan="6" class="aucun-resultat">
-                Aucun site ne correspond à votre recherche.
-              </td>
-            </tr>
-
-          }
-
-        </tbody>
-
-      </table>
-
-    </div>
-
-  }
-
-</div>
+     <!-- En-tête -->
+     <div class="entete-page">
+       <div>
+         <h1>Sites agricoles</h1>
+         <p>Gérez les sites agricoles de la vallée du fleuve Sénégal.</p>
+       </div>
+   
+       <a routerLink="/sites-parcelles/sites/ajouter"
+          class="bouton-ajouter">
+         <span>+</span>
+         Ajouter un site
+       </a>
+     </div>
+   
+     <!-- Message de succès -->
+     @if (messageSucces) {
+       <div class="message-succes">
+         <span>✓</span>
+         {{ messageSucces }}
+       </div>
+     }
+   
+     <!-- Indicateurs -->
+     <div class="statistiques">
+   
+       <div class="carte-statistique">
+         <div class="icone-statistique vert">⌖</div>
+         <div>
+           <span>Sites enregistrés</span>
+           <strong>{{ sites.length }}</strong>
+         </div>
+       </div>
+   
+       <div class="carte-statistique">
+         <div class="icone-statistique vert-clair">✓</div>
+         <div>
+           <span>Sites actifs</span>
+           <strong>{{ nombreSitesActifs }}</strong>
+         </div>
+       </div>
+   
+       <div class="carte-statistique">
+         <div class="icone-statistique gris">○</div>
+         <div>
+           <span>Sites inactifs</span>
+           <strong>{{ nombreSitesInactifs }}</strong>
+         </div>
+       </div>
+   
+     </div>
+   
+     <!-- Recherche et filtres -->
+     <div class="zone-filtres">
+   
+       <div class="champ-recherche">
+         <span>⌕</span>
+         <input
+           type="text"
+           [(ngModel)]="recherche"
+           placeholder="Rechercher un site par nom ou code..."
+         />
+       </div>
+   
+       <select [(ngModel)]="statutFiltre">
+         <option value="TOUS">Tous les statuts</option>
+         <option value="ACTIF">Actif</option>
+         <option value="INACTIF">Inactif</option>
+       </select>
+   
+     </div>
+   
+     <!-- Chargement -->
+     @if (chargement) {
+       <div class="message-etat">
+         Chargement des sites...
+       </div>
+     }
+   
+     <!-- Erreur -->
+     @if (!chargement && erreur) {
+       <div class="message-erreur">
+         {{ erreur }}
+   
+         <button type="button" (click)="chargerSites()">
+           Réessayer
+         </button>
+       </div>
+     }
+   
+     <!-- Tableau -->
+     @if (!chargement && !erreur) {
+   
+       <div class="tableau-conteneur">
+   
+         <table>
+   
+           <thead>
+             <tr>
+               <th>Nom du site</th>
+               <th>Code</th>
+               <th>Localisation</th>
+               <th>Statut</th>
+               <th>Date de création</th>
+               <th>Actions</th>
+             </tr>
+           </thead>
+   
+           <tbody>
+   
+             @for (site of sitesFiltres; track site.idSite) {
+   
+               <tr>
+   
+                 <td>
+                   <div class="identite-site">
+                     <div class="icone-site">⌖</div>
+                     <strong>{{ site.nom }}</strong>
+                   </div>
+                 </td>
+   
+                 <td>{{ site.code }}</td>
+   
+                 <td>
+                   {{ site.latitude | number:'1.4-4' }},
+                   {{ site.longitude | number:'1.4-4' }}
+                 </td>
+   
+                 <td>
+                   <span
+                     class="badge-statut"
+                     [class.actif]="site.statut === 'ACTIF'"
+                     [class.inactif]="site.statut === 'INACTIF'">
+                     {{ site.statut }}
+                   </span>
+                 </td>
+   
+                 <td>
+                   {{ site.dateCreation
+                     ? (site.dateCreation | date:'dd/MM/yyyy')
+                     : '—' }}
+                 </td>
+   
+                 <!-- Actions -->
+                 <td>
+                   <div class="actions-site">
+   
+                     <!-- Consulter -->
+                     <a
+                       class="action-consulter"
+                       [routerLink]="[
+                         '/sites-parcelles/sites',
+                         site.idSite,
+                         'consulter'
+                       ]">
+                       Consulter
+                     </a>
+   
+                     <!-- Modifier -->
+                     <a
+                       class="action-modifier"
+                       [routerLink]="[
+                         '/sites-parcelles/sites',
+                         site.idSite,
+                         'modifier'
+                       ]">
+                       Modifier
+                     </a>
+   
+                     <!-- Désactiver -->
+                     @if (site.statut === 'ACTIF') {
+                       <button
+                         type="button"
+                         class="action-desactiver"
+                         [disabled]="desactivationEnCours === site.idSite"
+                         (click)="desactiverSite(site)">
+   
+                         {{
+                           desactivationEnCours === site.idSite
+                             ? 'Désactivation...'
+                             : 'Désactiver'
+                         }}
+   
+                       </button>
+                     }
+   
+                   </div>
+                 </td>
+   
+               </tr>
+   
+             } @empty {
+   
+               <tr>
+                 <td colspan="6" class="aucun-resultat">
+                   Aucun site ne correspond à votre recherche.
+                 </td>
+               </tr>
+   
+             }
+   
+           </tbody>
+   
+         </table>
+   
+       </div>
+   
+     }
+   
+   </div>

@@ -1,6 +1,7 @@
 
-import { Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
@@ -27,11 +28,13 @@ export class ModificationParcelle implements OnInit {
   private siteService = inject(SiteService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
+  private cdr = inject(ChangeDetectorRef);
 
   idParcelle!: number;
 
   sites: Site[] = [];
   chargementInitial = true;
+  parcelleChargee = false;
   chargementSites = false;
   chargement = false;
   erreur = '';
@@ -62,60 +65,72 @@ export class ModificationParcelle implements OnInit {
   }
 
   chargerSites(): void {
+    if (this.chargementSites) {
+      return;
+    }
+
     this.chargementSites = true;
 
     this.siteService.obtenirTous().subscribe({
       next: (reponse: Site[]) => {
         this.sites = reponse;
         this.chargementSites = false;
+        this.cdr.markForCheck();
       },
-      error: () => {
-        this.erreur = 'Impossible de charger les sites agricoles.';
+      error: (erreur: HttpErrorResponse) => {
+        this.erreur = this.extraireMessageErreur(
+          erreur,
+          'Impossible de charger les sites agricoles.'
+        );
         this.chargementSites = false;
+        this.cdr.markForCheck();
       }
     });
   }
 
-  
-chargerParcelle(): void {
+  chargerParcelle(): void {
 
-  this.parcelleService.obtenirParId(this.idParcelle).subscribe({
+    this.parcelleService.obtenirParId(this.idParcelle).subscribe({
 
-    next: (reponse: Parcelle) => {
+      next: (reponse: Parcelle) => {
 
-      console.log('Parcelle récupérée :', reponse);
+        console.log('Parcelle récupérée :', reponse);
 
-      try {
-        this.parcelle = {
-          nom: reponse.nom,
-          description: reponse.description ?? '',
-          geometrieGeoJson: reponse.geometrieGeoJson ?? '',
-          idSite: Number(reponse.idSite),
-          statut: reponse.statut
-        };
+        try {
+          this.parcelle = {
+            nom: reponse.nom,
+            description: reponse.description ?? '',
+            geometrieGeoJson: reponse.geometrieGeoJson ?? '',
+            idSite: Number(reponse.idSite),
+            statut: reponse.statut
+          };
 
-        this.extraireCoordonnees(reponse.geometrieGeoJson);
+          this.extraireCoordonnees(reponse.geometrieGeoJson);
+          this.parcelleChargee = true;
 
-      } catch (erreur) {
-        console.error('Erreur de traitement de la parcelle :', erreur);
-        this.erreur = 'Impossible de traiter les informations de la parcelle.';
-      } finally {
+        } catch (erreur) {
+          console.error('Erreur de traitement de la parcelle :', erreur);
+          this.erreur = 'Impossible de traiter les informations de la parcelle.';
+        } finally {
+          this.chargementInitial = false;
+          this.cdr.markForCheck();
+        }
+      },
+
+      error: (erreur: HttpErrorResponse) => {
+        console.error('Erreur HTTP lors du chargement :', erreur);
+
+        this.erreur = this.extraireMessageErreur(
+          erreur,
+          'Impossible de récupérer les informations de la parcelle.'
+        );
+
         this.chargementInitial = false;
+        this.cdr.markForCheck();
       }
-    },
 
-    error: (erreur) => {
-      console.error('Erreur HTTP lors du chargement :', erreur);
-
-      this.erreur =
-        erreur.error?.message ||
-        'Impossible de récupérer les informations de la parcelle.';
-
-      this.chargementInitial = false;
-    }
-
-  });
-}
+    });
+  }
 
 
 extraireCoordonnees(geoJson: string | null | undefined): void {
@@ -236,16 +251,42 @@ extraireCoordonnees(geoJson: string | null | undefined): void {
 
       next: () => {
         this.chargement = false;
+        this.cdr.markForCheck();
         this.router.navigate(['/sites-parcelles/parcelles']);
       },
 
-      error: (erreur) => {
+      error: (erreur: HttpErrorResponse) => {
         this.chargement = false;
-        this.erreur =
-          erreur.error?.message ||
-          'Une erreur est survenue lors de la modification de la parcelle.';
+        this.erreur = this.extraireMessageErreur(
+          erreur,
+          'Une erreur est survenue lors de la modification de la parcelle.'
+        );
+        this.cdr.markForCheck();
       }
 
     });
+  }
+
+  private extraireMessageErreur(
+    erreur: HttpErrorResponse,
+    messageParDefaut: string
+  ): string {
+    if (erreur.status === 401) {
+      return 'Votre session a expiré. Veuillez vous reconnecter.';
+    }
+
+    if (erreur.status === 403) {
+      return "Vous n'êtes pas autorisé à accéder à cette ressource.";
+    }
+
+    if (erreur.status === 404) {
+      return 'La ressource demandée est introuvable.';
+    }
+
+    if (erreur.status >= 500) {
+      return 'Une erreur serveur est survenue. Veuillez réessayer ultérieurement.';
+    }
+
+    return erreur.error?.message || messageParDefaut;
   }
 }

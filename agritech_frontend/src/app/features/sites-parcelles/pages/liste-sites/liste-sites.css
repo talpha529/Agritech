@@ -273,3 +273,68 @@ td {
     height: 40px;
   }
 }
+/* Message de succès */
+.message-succes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 20px;
+  margin-bottom: 20px;
+  border: 1px solid #c8e6d2;
+  border-radius: 9px;
+  background: #eaf6ee;
+  color: #176b45;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Actions du tableau */
+.actions-site {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.action-consulter,
+.action-modifier {
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.action-consulter {
+  color: #2563a6;
+}
+
+.action-modifier {
+  color: #176b45;
+}
+
+.action-consulter:hover,
+.action-modifier:hover {
+  text-decoration: underline;
+}
+
+.action-desactiver {
+  padding: 8px 11px;
+  border: 1px solid #f0c5c1;
+  border-radius: 7px;
+  background: #fff4f2;
+  color: #b42318;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.action-desactiver:hover:not(:disabled) {
+  background: #fee4e2;
+}
+
+.action-desactiver:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

@@ -1,5 +1,5 @@
 
-import { Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -22,6 +22,7 @@ export class AjoutParcelle implements OnInit {
   private parcelleService = inject(ParcelleService);
   private siteService = inject(SiteService);
   private router = inject(Router);
+  private cdr = inject(ChangeDetectorRef);
 
   sites: Site[] = [];
 
@@ -55,11 +56,13 @@ export class AjoutParcelle implements OnInit {
       next: (reponse: Site[]) => {
         this.sites = reponse.filter(site => site.statut === 'ACTIF');
         this.chargementSites = false;
+        this.cdr.markForCheck();
       },
       error: (erreur) => {
         console.error('Erreur lors du chargement des sites :', erreur);
         this.erreur = 'Impossible de charger les sites agricoles.';
         this.chargementSites = false;
+        this.cdr.markForCheck();
       }
     });
   }
